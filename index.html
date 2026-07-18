@@ -11,7 +11,7 @@
     <style>
         td { transition: background-color 0.3s ease, color 0.3s ease; }
         td:hover { filter: brightness(0.9); }
-        .section-header { background-color: #fff7ed; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: #c2410c; }
+        .section-header { background-color: #f3f4f6; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: #111827; }
         
         /* For sticky table headers inside scrollable div */
         .table-container { max-height: 70vh; overflow-y: auto; }
@@ -19,46 +19,46 @@
         /* Second row of header needs offset */
         thead tr:nth-child(2) th { top: 40px; } 
 
-        .tab-btn.active { background-color: #c2410c; color: white; border-color: #c2410c; }
+        .tab-btn.active { background-color: #1f2937; color: white; border-color: #1f2937; }
     </style>
 </head>
-<body class="bg-orange-50 text-gray-800 font-sans pb-12">
+<body class="bg-gray-100 text-gray-800 font-sans pb-12">
     <!-- Sticky Page Header -->
-    <header class="bg-orange-600 text-white p-6 shadow-md">
+    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50">
         <div class="container mx-auto">
             <h1 class="text-2xl font-bold">The Impact of ESG Signals on Consumer WTP</h1>
-            <p class="text-sm text-orange-200 mt-2">Serial Mediation Path Analysis & Demographic Heatmap</p>
+            <p class="text-sm text-gray-400 mt-2">Serial Mediation Path Analysis & Demographic Heatmap</p>
         </div>
     </header>
 
     <main class="container mx-auto p-6 space-y-10 mt-2">
         
         <!-- Table 1: Master Demographics -->
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-orange-200">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-300">
             <div class="mb-4">
-                <h2 class="text-xl font-bold text-orange-900 mb-1">1. Master Path Analysis Heatmap</h2>
-                <p class="text-sm text-gray-700">Scroll down to see all demographic segments. The table header will stick to the top.</p>
+                <h2 class="text-xl font-bold text-gray-900 mb-1">1. Master Path Analysis Heatmap</h2>
+                <p class="text-sm text-gray-600">Scroll down to see all demographic segments. The table header will stick to the top.</p>
             </div>
 
-            <div class="table-container border border-orange-300 rounded">
+            <div class="table-container border border-gray-300 rounded">
                 <table class="min-w-full text-sm text-center border-collapse">
-                    <thead class="bg-orange-800 text-white">
+                    <thead class="bg-gray-900 text-white">
                         <tr>
-                            <th rowspan="2" class="px-4 py-3 border border-orange-700 w-56 text-left bg-orange-800">Demographic Segment</th>
-                            <th rowspan="2" class="px-4 py-3 border border-orange-700 bg-orange-800">N</th>
-                            <th colspan="3" class="px-4 py-2 border border-orange-700 bg-amber-700">Independent Variables</th>
-                            <th colspan="2" class="px-4 py-2 border border-orange-700 bg-stone-600">Moderators</th>
-                            <th colspan="3" class="px-4 py-2 border border-orange-700 bg-orange-700">Serial Mediation Path</th>
+                            <th rowspan="2" class="px-4 py-3 border border-gray-700 w-56 text-left bg-gray-900">Demographic Segment</th>
+                            <th rowspan="2" class="px-4 py-3 border border-gray-700 bg-gray-900">N</th>
+                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-gray-800">Independent Variables</th>
+                            <th colspan="2" class="px-4 py-2 border border-gray-700 bg-gray-700">Moderators</th>
+                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-black">Serial Mediation Path</th>
                         </tr>
-                        <tr class="bg-orange-700 text-orange-100">
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Env (E)</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Social (S)</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Gov (G)</th>
-                            <th class="px-3 py-2 border border-stone-500 bg-stone-600">DT</th>
-                            <th class="px-3 py-2 border border-stone-500 bg-stone-600">GS</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">PIL</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">➔ Brand Trust</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">➔ WTP</th>
+                        <tr class="bg-gray-800 text-gray-100">
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Env (E)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Social (S)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Gov (G)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">DT</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">GS</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">PIL</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ Brand Trust</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ WTP</th>
                         </tr>
                     </thead>
                     <tbody id="master-table-body">
@@ -69,10 +69,10 @@
         </div>
 
         <!-- Table 2: Brands with Tabs -->
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-orange-200">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-300">
             <div class="mb-4">
-                <h2 class="text-xl font-bold text-orange-900 mb-1">2. Top 5 Purchased Brands Analysis</h2>
-                <p class="text-sm text-gray-700">Select a country to view the path scores for the most frequently purchased brands in that market.</p>
+                <h2 class="text-xl font-bold text-gray-900 mb-1">2. Top 5 Purchased Brands Analysis</h2>
+                <p class="text-sm text-gray-600">Select a country to view the path scores for the most frequently purchased brands in that market.</p>
             </div>
 
             <!-- Country Tabs -->
@@ -80,25 +80,25 @@
                 <!-- Buttons injected by JS -->
             </div>
 
-            <div class="overflow-x-auto border border-orange-300 rounded">
+            <div class="overflow-x-auto border border-gray-300 rounded">
                 <table class="min-w-full text-sm text-center border-collapse">
-                    <thead class="bg-orange-800 text-white">
+                    <thead class="bg-gray-900 text-white">
                         <tr>
-                            <th rowspan="2" class="px-4 py-3 border border-orange-700 w-56 text-left">Brand Name</th>
-                            <th rowspan="2" class="px-4 py-3 border border-orange-700">N</th>
-                            <th colspan="3" class="px-4 py-2 border border-orange-700 bg-amber-700">Independent Variables</th>
-                            <th colspan="2" class="px-4 py-2 border border-orange-700 bg-stone-600">Moderators</th>
-                            <th colspan="3" class="px-4 py-2 border border-orange-700 bg-orange-700">Serial Mediation Path</th>
+                            <th rowspan="2" class="px-4 py-3 border border-gray-700 w-56 text-left bg-gray-900">Brand Name</th>
+                            <th rowspan="2" class="px-4 py-3 border border-gray-700 bg-gray-900">N</th>
+                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-gray-800">Independent Variables</th>
+                            <th colspan="2" class="px-4 py-2 border border-gray-700 bg-gray-700">Moderators</th>
+                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-black">Serial Mediation Path</th>
                         </tr>
-                        <tr class="bg-orange-700 text-orange-100">
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Env (E)</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Social (S)</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-amber-700">Gov (G)</th>
-                            <th class="px-3 py-2 border border-stone-500 bg-stone-600">DT</th>
-                            <th class="px-3 py-2 border border-stone-500 bg-stone-600">GS</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">PIL</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">➔ Brand Trust</th>
-                            <th class="px-3 py-2 border border-orange-600 bg-orange-800">➔ WTP</th>
+                        <tr class="bg-gray-800 text-gray-100">
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Env (E)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Social (S)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Gov (G)</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">DT</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">GS</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">PIL</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ Brand Trust</th>
+                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ WTP</th>
                         </tr>
                     </thead>
                     <tbody id="brand-table-body">

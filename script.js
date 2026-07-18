@@ -78,7 +78,8 @@ function processData() {
     // 2. Dynamic Key Mapping for long Google Forms questions
     const keys = Object.keys(rawData[0]);
     const q3Key = keys.find(k => k.toLowerCase().includes('lived outside') || k.toLowerCase().includes('abroad')) || 'Q3_Overseas';
-    const d8Key = keys.find(k => k.toLowerCase().includes('marketing') || k.toLowerCase().includes('public relations') || k.toLowerCase().includes('professional')) || 'D8_Professional';
+    // FIX: Using more specific keywords to prevent matching GS1 ("marketing purposes")
+    const d8Key = keys.find(k => k.toLowerCase().includes('immediate family') || k.toLowerCase().includes('departments')) || 'D8_Professional';
     const q4Key = keys.find(k => k.toLowerCase().includes('one brand')) || 'Brand';
     const q6Key = keys.find(k => k.toLowerCase().includes('q6') || k.toLowerCase().includes('screening')) || 'Q6_Screening';
 
@@ -228,12 +229,12 @@ function calculateAllStats() {
 }
 
 function getHeatmapStyle(value, min, max) {
-    if (value === 0 || min === max) return 'background-color: #fff7ed; color: #431407;'; // tailwind orange-50
+    if (value === 0 || min === max) return 'background-color: #f9fafb; color: #374151;'; // gray-50
     const intensity = (value - min) / (max - min);
-    // Base rgb for orange-600: 234, 88, 12
+    // Base rgb for red: 220, 38, 38
     const opacity = 0.15 + (intensity * 0.85); 
-    const textColor = opacity > 0.55 ? '#ffffff' : '#7c2d12';
-    return `background-color: rgba(234, 88, 12, ${opacity}); color: ${textColor}; font-weight: ${opacity > 0.55 ? '600' : '500'};`;
+    const textColor = opacity > 0.55 ? '#ffffff' : '#7f1d1d'; // white or very dark red
+    return `background-color: rgba(220, 38, 38, ${opacity}); color: ${textColor}; font-weight: ${opacity > 0.55 ? '600' : '500'};`;
 }
 
 function renderMasterTable() {
@@ -244,22 +245,22 @@ function renderMasterTable() {
         const tr = document.createElement('tr');
         
         if (row.isSectionHeader) {
-            tr.innerHTML = `<td colspan="10" class="section-header px-4 py-2 text-left border border-orange-200 sticky left-0">${row.name}</td>`;
+            tr.innerHTML = `<td colspan="10" class="section-header px-4 py-2 text-left border border-gray-300 sticky left-0">${row.name}</td>`;
             tbody.appendChild(tr);
             return;
         }
 
-        tr.className = "border-b border-orange-200 hover:bg-orange-100";
-        const indentClass = row.isIndented ? "pl-8 text-sm text-gray-600" : "px-4 font-semibold text-orange-900";
+        tr.className = "border-b border-gray-300 hover:bg-gray-100";
+        const indentClass = row.isIndented ? "pl-8 text-sm text-gray-500" : "px-4 font-semibold text-gray-900";
         
-        let html = `<td class="py-3 text-left bg-white border-r border-l border-orange-200 ${indentClass}">${row.name}</td>`;
-        html += `<td class="px-4 py-3 border-r border-orange-200 bg-orange-50">${row.N}</td>`;
+        let html = `<td class="py-3 text-left bg-white border-r border-l border-gray-300 ${indentClass}">${row.name}</td>`;
+        html += `<td class="px-4 py-3 border-r border-gray-300 bg-gray-50">${row.N}</td>`;
         
         CONSTRUCTS.forEach(key => {
             const val = row[key];
-            const style = row.N >= 3 ? getHeatmapStyle(val, columnMinMax[key].min, columnMinMax[key].max) : 'background-color: #fefce8; color: #a8a29e;';
+            const style = row.N >= 3 ? getHeatmapStyle(val, columnMinMax[key].min, columnMinMax[key].max) : 'background-color: #f3f4f6; color: #9ca3af;';
             const displayVal = val > 0 ? val.toFixed(2) : '-';
-            html += `<td class="px-3 py-3 border-r border-orange-200" style="${style}">${displayVal}</td>`;
+            html += `<td class="px-3 py-3 border-r border-gray-300" style="${style}">${displayVal}</td>`;
         });
         
         tr.innerHTML = html;
@@ -276,7 +277,7 @@ function setupBrandTabs() {
     
     // Add "All" button
     const allBtn = document.createElement('button');
-    allBtn.className = 'tab-btn active border border-orange-500 text-orange-700 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-orange-100';
+    allBtn.className = 'tab-btn active bg-gray-800 text-white border border-gray-800 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-gray-700';
     allBtn.textContent = 'All Countries';
     allBtn.onclick = () => { selectTab(allBtn, 'All'); };
     container.appendChild(allBtn);
@@ -284,7 +285,7 @@ function setupBrandTabs() {
     // Add country buttons
     uniqueCountries.forEach(country => {
         const btn = document.createElement('button');
-        btn.className = 'tab-btn border border-orange-500 text-orange-700 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-orange-100';
+        btn.className = 'tab-btn border border-gray-400 text-gray-700 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-gray-200';
         btn.textContent = country;
         btn.onclick = () => { selectTab(btn, country); };
         container.appendChild(btn);
@@ -295,8 +296,12 @@ function setupBrandTabs() {
 }
 
 function selectTab(clickedBtn, targetCountry) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'bg-orange-600', 'text-white'));
-    clickedBtn.classList.add('active', 'bg-orange-600', 'text-white');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active', 'bg-gray-800', 'text-white', 'border-gray-800');
+        b.classList.add('border-gray-400', 'text-gray-700');
+    });
+    clickedBtn.classList.remove('border-gray-400', 'text-gray-700');
+    clickedBtn.classList.add('active', 'bg-gray-800', 'text-white', 'border-gray-800');
     renderBrandTable(targetCountry);
 }
 
@@ -329,16 +334,16 @@ function renderBrandTable(targetCountry) {
 
     brandStats.forEach(row => {
         const tr = document.createElement('tr');
-        tr.className = "border-b border-orange-200 hover:bg-orange-100";
+        tr.className = "border-b border-gray-300 hover:bg-gray-100";
         
-        let html = `<td class="px-4 py-3 font-semibold text-left text-slate-800 bg-white border-r border-l border-orange-200">${row.name}</td>`;
-        html += `<td class="px-4 py-3 border-r border-orange-200 bg-orange-50">${row.N}</td>`;
+        let html = `<td class="px-4 py-3 font-semibold text-left text-gray-900 bg-white border-r border-l border-gray-300">${row.name}</td>`;
+        html += `<td class="px-4 py-3 border-r border-gray-300 bg-gray-50">${row.N}</td>`;
         
         CONSTRUCTS.forEach(key => {
             const val = row[key];
             const style = getHeatmapStyle(val, brandColumnMinMax[key].min, brandColumnMinMax[key].max);
             const displayVal = val > 0 ? val.toFixed(2) : '-';
-            html += `<td class="px-3 py-3 border-r border-orange-200" style="${style}">${displayVal}</td>`;
+            html += `<td class="px-3 py-3 border-r border-gray-300" style="${style}">${displayVal}</td>`;
         });
         
         tr.innerHTML = html;
