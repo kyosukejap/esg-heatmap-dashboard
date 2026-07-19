@@ -6,12 +6,10 @@
     <title>ESG Serial Mediation Path Dashboard</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PapaParse for CSV parsing -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         td { transition: background-color 0.3s ease, color 0.3s ease; }
         td:hover { filter: brightness(0.9); }
-        .section-header { background-color: #f3f4f6; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: #111827; }
+        .section-header { font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; }
         
         /* For sticky table headers inside scrollable div */
         .table-container { max-height: 70vh; overflow-y: auto; }
@@ -19,89 +17,72 @@
         /* Second row of header needs offset */
         thead tr:nth-child(2) th { top: 40px; } 
 
-        .tab-btn.active { background-color: #1f2937; color: white; border-color: #1f2937; }
+        .mode-btn { transition: all 0.2s ease; }
+        .mode-btn.active { transform: scale(1.05); }
+        
+        /* Theme-specific styles */
+        .theme-mean { --header-bg: #000000; --header-text: #ffffff; --bg-color: #f3f4f6; --section-bg: #e5e7eb; --section-text: #111827; --table-border: #374151; --thead-bg: #111827; --thead-text: #ffffff; --row-hover: #e5e7eb; --btn-active: #1f2937; --btn-inactive: #6b7280; }
+        .theme-sem { --header-bg: #065f46; --header-text: #ffffff; --bg-color: #ecfdf5; --section-bg: #d1fae5; --section-text: #064e3b; --table-border: #059669; --thead-bg: #065f46; --thead-text: #ffffff; --row-hover: #d1fae5; --btn-active: #059669; --btn-inactive: #6b7280; }
+        .theme-alpha { --header-bg: #1e3a8a; --header-text: #ffffff; --bg-color: #eff6ff; --section-bg: #dbeafe; --section-text: #1e3a8a; --table-border: #3b82f6; --thead-bg: #1e3a8a; --thead-text: #ffffff; --row-hover: #dbeafe; --btn-active: #3b82f6; --btn-inactive: #6b7280; }
+        
+        .theme-mean .section-header { background-color: var(--section-bg); color: var(--section-text); }
+        .theme-sem .section-header { background-color: var(--section-bg); color: var(--section-text); }
+        .theme-alpha .section-header { background-color: var(--section-bg); color: var(--section-text); }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans pb-12">
+<body class="theme-mean font-sans pb-12" style="background-color: var(--bg-color); color: #374151;">
     <!-- Sticky Page Header -->
-    <header class="bg-black text-white p-6 shadow-md sticky top-0 z-50">
+    <header class="text-white p-6 shadow-md sticky top-0 z-50" style="background-color: var(--header-bg);">
         <div class="container mx-auto">
             <h1 class="text-2xl font-bold">The Impact of ESG Signals on Consumer WTP</h1>
-            <p class="text-sm text-gray-400 mt-2">Serial Mediation Path Analysis & Demographic Heatmap</p>
+            <p class="text-sm mt-2" style="color: rgba(255,255,255,0.7);">Serial Mediation Path Analysis & Demographic Heatmap</p>
+            
+            <!-- 3-Way Mode Toggle -->
+            <div class="flex gap-3 mt-4">
+                <button id="mode-mean" class="mode-btn active px-4 py-2 rounded-lg text-sm font-medium border-2" style="background-color: var(--btn-active); color: white; border-color: var(--btn-active);" onclick="switchMode('mean')">
+                    Mean Scores
+                </button>
+                <button id="mode-sem" class="mode-btn px-4 py-2 rounded-lg text-sm font-medium border-2" style="background-color: transparent; color: white; border-color: var(--btn-inactive);" onclick="switchMode('sem')">
+                    SEM Path (β)
+                </button>
+                <button id="mode-alpha" class="mode-btn px-4 py-2 rounded-lg text-sm font-medium border-2" style="background-color: transparent; color: white; border-color: var(--btn-inactive);" onclick="switchMode('alpha')">
+                    Reliability (Cronbach's α)
+                </button>
+            </div>
         </div>
     </header>
 
     <main class="container mx-auto p-6 space-y-10 mt-2">
         
-        <!-- Table 1: Master Demographics -->
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-300">
+        <!-- Master Analysis Table -->
+        <div class="bg-white p-6 rounded-lg shadow-sm border rounded" style="border-color: var(--table-border);">
             <div class="mb-4">
-                <h2 class="text-xl font-bold text-gray-900 mb-1">1. Master Path Analysis Heatmap</h2>
-                <p class="text-sm text-gray-600">Scroll down to see all demographic segments. The table header will stick to the top.</p>
+                <h2 class="text-xl font-bold mb-1" style="color: var(--section-text);" id="table-title">Mean Scores Analysis</h2>
+                <p class="text-sm" style="color: #6b7280;">Exhaustive demographic groupings with calculated statistics. Scroll to see all segments.</p>
             </div>
 
-            <div class="table-container border border-gray-300 rounded">
+            <div class="table-container border rounded" style="border-color: var(--table-border);">
                 <table class="min-w-full text-sm text-center border-collapse">
-                    <thead class="bg-gray-900 text-white">
+                    <thead class="text-white" style="background-color: var(--thead-bg);">
                         <tr>
-                            <th rowspan="2" class="px-4 py-3 border border-gray-700 w-56 text-left bg-gray-900">Demographic Segment</th>
-                            <th rowspan="2" class="px-4 py-3 border border-gray-700 bg-gray-900">N</th>
-                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-gray-800">Independent Variables</th>
-                            <th colspan="2" class="px-4 py-2 border border-gray-700 bg-gray-700">Moderators</th>
-                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-black">Serial Mediation Path</th>
+                            <th rowspan="2" class="px-4 py-3 border w-56 text-left" style="border-color: var(--table-border); background-color: var(--thead-bg);">Demographic Segment</th>
+                            <th rowspan="2" class="px-4 py-3 border" style="border-color: var(--table-border); background-color: var(--thead-bg);">N</th>
+                            <th colspan="3" class="px-4 py-2 border" style="border-color: var(--table-border); background-color: rgba(0,0,0,0.2);">Independent Variables</th>
+                            <th colspan="2" class="px-4 py-2 border" style="border-color: var(--table-border); background-color: rgba(0,0,0,0.15);">Moderators</th>
+                            <th colspan="3" class="px-4 py-2 border" style="border-color: var(--table-border); background-color: rgba(0,0,0,0.1);">Serial Mediation Path</th>
                         </tr>
-                        <tr class="bg-gray-800 text-gray-100">
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Env (E)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Social (S)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Gov (G)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">DT</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">GS</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">PIL</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ Brand Trust</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ WTP</th>
+                        <tr style="background-color: rgba(0,0,0,0.2);">
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-e">Env (E)</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-s">Social (S)</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-g">Gov (G)</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-dt">DT</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-gs">GS</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-pil">PIL</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-bt">➔ Brand Trust</th>
+                            <th class="px-3 py-2 border" style="border-color: var(--table-border);" id="th-wtp">➔ WTP</th>
                         </tr>
                     </thead>
                     <tbody id="master-table-body">
-                        <!-- Rendered by JS -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Table 2: Brands with Tabs -->
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-300">
-            <div class="mb-4">
-                <h2 class="text-xl font-bold text-gray-900 mb-1">2. Top 5 Purchased Brands Analysis</h2>
-                <p class="text-sm text-gray-600">Select a country to view the path scores for the most frequently purchased brands in that market.</p>
-            </div>
-
-            <!-- Country Tabs -->
-            <div id="brand-tabs-container" class="flex flex-wrap gap-2 mb-4">
-                <!-- Buttons injected by JS -->
-            </div>
-
-            <div class="overflow-x-auto border border-gray-300 rounded">
-                <table class="min-w-full text-sm text-center border-collapse">
-                    <thead class="bg-gray-900 text-white">
-                        <tr>
-                            <th rowspan="2" class="px-4 py-3 border border-gray-700 w-56 text-left bg-gray-900">Brand Name</th>
-                            <th rowspan="2" class="px-4 py-3 border border-gray-700 bg-gray-900">N</th>
-                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-gray-800">Independent Variables</th>
-                            <th colspan="2" class="px-4 py-2 border border-gray-700 bg-gray-700">Moderators</th>
-                            <th colspan="3" class="px-4 py-2 border border-gray-700 bg-black">Serial Mediation Path</th>
-                        </tr>
-                        <tr class="bg-gray-800 text-gray-100">
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Env (E)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Social (S)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-800">Gov (G)</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">DT</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-gray-700">GS</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">PIL</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ Brand Trust</th>
-                            <th class="px-3 py-2 border border-gray-600 bg-black">➔ WTP</th>
-                        </tr>
-                    </thead>
-                    <tbody id="brand-table-body">
                         <!-- Rendered by JS -->
                     </tbody>
                 </table>

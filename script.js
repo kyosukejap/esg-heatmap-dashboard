@@ -1,354 +1,238 @@
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrYW2_Bg-WZR7PaiBwMdOuS_zEFec0X9RHyyTT3BW6dHlb7-b_2rlmthWs0dRk-QMHjdbshVhH3o02/pub?gid=1172529401&single=true&output=csv';
+// Load analysis results from Python pipeline
+let analysisResults = null;
+let currentMode = 'mean'; // 'mean', 'sem', 'alpha'
 
-let rawData = [];
-let validData = [];
-let globalStats = [];
-let columnMinMax = {};
-let brandColumnMinMax = {};
+const CONSTRUCTS = ['E', 'S', 'G', 'DT', 'GS', 'PIL', 'BT', 'WTP'];
 
-const CONSTRUCTS = ['Score_E', 'Score_S', 'Score_G', 'DT', 'GS', 'PIL', 'BT', 'WTP'];
+const SEM_PATHS = ['E->PIL', 'S->PIL', 'G->PIL', 'PIL->BT', 'DT->BT', 'GS->BT', 'BT->WTP'];
 
-// Flexible checking for variations in country names
-function isEastAsia(c) {
-    if(!c) return false;
-    const str = String(c).toLowerCase();
-    return str.includes('japan') || str.includes('china') || str.includes('korea');
-}
-function isSoutheastAsia(c) {
-    if(!c) return false;
-    const str = String(c).toLowerCase();
-    return str.includes('malaysia') || str.includes('vietnam') || str.includes('indonesia') || str.includes('thailand') || str.includes('philippines');
-}
-
-// Categories for Master Table (excluding brands)
-const CATEGORIES = [
-    { id: 'Overall', label: 'Overall', type: 'overall' },
-    { id: 'Region', label: 'By Region', type: 'region' },
-    { id: 'Country', label: 'By Country & Malaysia Sub-groups', type: 'country' },
-    { id: 'Overseas', label: 'By Overseas Experience (Q3)', type: 'normal', col: 'Q3_Overseas' },
-    { id: 'Professional', label: 'By Professional Background (D8)', type: 'normal', col: 'D8_Professional' },
-    { id: 'Gender', label: 'By Gender', type: 'normal', col: 'Gender' },
-    { id: 'Age', label: 'By Age', type: 'normal', col: 'Age' },
-    { id: 'Income', label: 'By Income', type: 'normal', col: 'Income' },
-    { id: 'Religion', label: 'By Religion', type: 'normal', col: 'Religion' }
-];
-
-// Likert scale文字列を数値に変換
-function likertToNumber(val) {
-    if (typeof val === 'number') return val;
-    if (typeof val === 'string') {
-        const lower = val.toLowerCase();
-        if (lower.includes('strongly agree') || lower.includes('very much')) return 5;
-        if (lower.includes('agree')) return 4;
-        if (lower.includes('neutral') || lower.includes('neither')) return 3;
-        if (lower.includes('disagree')) return 2;
-        if (lower.includes('strongly disagree') || lower.includes('not at all')) return 1;
-        return parseFloat(val) || 0;
+// Mode-specific configurations
+const MODE_CONFIG = {
+    mean: {
+        title: 'Mean Scores Analysis',
+        headerLabels: ['Env (E)', 'Social (S)', 'Gov (G)', 'DT', 'GS', 'PIL', '➔ Brand Trust', '➔ WTP'],
+        dataKey: 'means',
+        themeClass: 'theme-mean'
+    },
+    sem: {
+        title: 'SEM Path Coefficients (β)',
+        headerLabels: ['E→PIL', 'S→PIL', 'G→PIL', 'DT→BT', 'GS→BT', 'PIL→BT', 'BT→WTP', ''],
+        dataKey: 'paths',
+        themeClass: 'theme-sem'
+    },
+    alpha: {
+        title: 'Cronbach\'s α Reliability',
+        headerLabels: ['E α', 'S α', 'G α', 'DT α', 'GS α', 'PIL α', 'BT α', 'WTP α'],
+        dataKey: 'alphas',
+        themeClass: 'theme-alpha'
     }
-    return 0;
-}
-
-// スコア計算（複数質問の平均）
-function calculateScore(row, questionKeys) {
-    const values = questionKeys.map(key => likertToNumber(row[key])).filter(v => v > 0);
-    if (values.length === 0) return 0;
-    return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(2);
-}
+};
 
 async function init() {
-    Papa.parse(CSV_URL, {
-        download: true,
-        header: true,
-        dynamicTyping: true,
-        complete: function(results) {
-            rawData = results.data;
-            processData();
-            calculateAllStats();
+    // Try to load from analysis_results.json first
+    try {
+        const response = await fetch('analysis_results.json');
+        if (response.ok) {
+            analysisResults = await response.json();
+            console.log('Loaded analysis results from Python pipeline');
             renderMasterTable();
-            setupBrandTabs();
-        },
-        error: function(err) { console.error("CSV Error:", err); }
-    });
-}
-
-function processData() {
-    // 1. タイムスタンプがある行のみ抽出
-    rawData = rawData.filter(row => row['タイムスタンプ']);
-
-    // 2. Dynamic Key Mapping for long Google Forms questions
-    const keys = Object.keys(rawData[0]);
-    const q3Key = keys.find(k => k.toLowerCase().includes('lived outside') || k.toLowerCase().includes('abroad')) || 'Q3_Overseas';
-    // FIX: Using more specific keywords to prevent matching GS1 ("marketing purposes")
-    const d8Key = keys.find(k => k.toLowerCase().includes('immediate family') || k.toLowerCase().includes('departments')) || 'D8_Professional';
-    const q4Key = keys.find(k => k.toLowerCase().includes('one brand')) || 'Brand';
-    const q6Key = keys.find(k => k.toLowerCase().includes('q6') || k.toLowerCase().includes('screening')) || 'Q6_Screening';
-
-    // 3. 各行のデータを前処理
-    rawData = rawData.map(row => {
-        const country = row['Q2. Which country/region do you primarily identify with? (e.g., your nationality or cultural background)'] || 
-                       row['Q2b. If you selected "Other" above, please specify your country or region:'] || 'Unknown';
-        
-        return {
-            Country: row['Q2. Which country/region do you primarily identify with? (e.g., your nationality or cultural background)'] || 
-                    row['Q2b. If you selected "Other" above, please specify your country or region:'] || 'Unknown',
-            Q6_Screening: row[q6Key] || 'Unknown',
-            Score_E: calculateScore(row, [
-                'E1. This brand makes a strong effort to reduce its environmental impact (e.g., reducing carbon emissions, minimizing waste).',
-                'E2. This brand uses eco-friendly materials and sustainable production methods.',
-                'E3. This brand actively participates in environmental protection initiatives.'
-            ]),
-            Score_S: calculateScore(row, [
-                'S1. This brand actively contributes to the well-being of the local community.',
-                'S2. This brand is known for treating its employees and supply-chain workers fairly.',
-                'S3. This brand demonstrates a strong commitment to social responsibility and the fair treatment of everyone involved in its business.'
-            ]),
-            Score_G: calculateScore(row, [
-                'G1. This brand operates with high ethical standards and transparency.',
-                'G2. This brand responsibly manages customer data and protects user privacy.',
-                'G3. This brand is managed in a fair, honest, and accountable manner.'
-            ]),
-            PIL: calculateScore(row, [
-                'PIL1. This brand\'s activities align well with the social norms and cultural values of my country.',
-                'PIL2. This brand meets the regulatory and ethical expectations of my society.',
-                'PIL3. In my country, this brand\'s business practices are widely considered appropriate and right.'
-            ]),
-            BT: calculateScore(row, [
-                'BT1. I trust this brand to meet my expectations.',
-                'BT2. I have full confidence in this brand.',
-                'BT3. This brand is honest and sincere in addressing customer needs.',
-                'BT4. This brand never disappoints me.'
-            ]),
-            WTP: calculateScore(row, [
-                'WTP1. I am willing to pay a higher price for this brand compared to other similar brands.',
-                'WTP2. I would continue to buy this brand even if its prices increase slightly.',
-                'WTP3. It is acceptable to pay more for this brand because of its overall value and reliability.'
-            ]),
-            DT: calculateScore(row, [
-                'DT1. This brand effectively uses digital platforms (e.g., apps, websites, social media) to communicate its sustainability efforts.',
-                'DT2. Through this brand\'s apps, website, or social media, I can easily see what it is actually doing for the environment and society.',
-                'DT3. This brand\'s digital presence makes it easy for consumers to engage with their ethical practices.'
-            ]),
-            GS: calculateScore(row, [
-                'GS1. I believe most corporate environmental claims are just for marketing purposes.',
-                'GS2. I often doubt the truthfulness of companies\' sustainability campaigns.',
-                'GS3. I feel that many brands exaggerate their environmental and social contributions (i.e., greenwashing).'
-            ]),
-            // Map dynamic keys to standard keys
-            Q3_Overseas: row[q3Key] ? String(row[q3Key]) : 'No Data',
-            D8_Professional: row[d8Key] ? String(row[d8Key]) : 'No Data',
-            Brand: row[q4Key] ? String(row[q4Key]).trim() : 'Unknown',
-            Gender: row['D1. What is your gender?'] || 'Unknown',
-            Age: row['Q1. What is your age?'] || 'Unknown',
-            Income: row['D4. What is your approximate monthly income (USD equivalent)? (If you are single/student, please indicate your personal income. If you share finances with a spouse or family, please indicate your total household income.)'] || 'Unknown',
-            Religion: row['D2. What is your religion?'] || 'Unknown'
-        };
-    });
-
-    // 4. Q6_Screening == 'Yes' のみ抽出
-    validData = rawData.filter(row => {
-        if (!row.Country || row.Country === 'Unknown') return false;
-        const q6 = String(row.Q6_Screening).toLowerCase();
-        return q6 === 'yes' || q6 === 'true' || q6 === '1';
-    });
-
-    // 5. Regionラベル付与
-    validData.forEach(row => {
-        const country = row.Country;
-        if (isEastAsia(country)) {
-            row.CustomRegion = 'East Asia';
-        } else if (isSoutheastAsia(country)) {
-            row.CustomRegion = 'Southeast Asia';
-        } else {
-            row.CustomRegion = 'Others';
+            return;
         }
-    });
-}
-
-function calcAverages(dataArray, rowName, isSectionHeader = false) {
-    const stats = { name: rowName, N: dataArray.length, isSectionHeader: isSectionHeader };
-    if(isSectionHeader) return stats;
-
-    CONSTRUCTS.forEach(key => {
-        if (stats.N === 0) { stats[key] = 0; return; }
-        const sum = dataArray.reduce((acc, curr) => acc + (Number(curr[key]) || 0), 0);
-        stats[key] = parseFloat((sum / stats.N).toFixed(3));
-    });
-    return stats;
-}
-
-function calculateAllStats() {
-    globalStats = [];
+    } catch (e) {
+        console.log('Could not load analysis_results.json, using fallback');
+    }
     
-    CATEGORIES.forEach(category => {
-        globalStats.push(calcAverages([], `--- ${category.label} ---`, true));
-        
-        if (category.type === 'overall') {
-            globalStats.push(calcAverages(validData, 'Overall Average'));
-        } 
-        else if (category.type === 'region') {
-            const regions = ['East Asia', 'Southeast Asia', 'Others'];
-            regions.forEach(reg => {
-                const subset = validData.filter(d => d.CustomRegion === reg);
-                if(subset.length > 0) globalStats.push(calcAverages(subset, reg));
-            });
-        }
-        else if (category.type === 'country') {
-            // Group specific countries visually
-            const uniqueCountries = [...new Set(validData.map(item => item.Country))].filter(Boolean);
-            
-            uniqueCountries.forEach(country => {
-                const subset = validData.filter(d => d.Country === country);
-                globalStats.push(calcAverages(subset, country));
-                
-                // Nest Religion for Malaysia
-                if (country.toLowerCase().includes('malaysia')) {
-                    const myIslam = subset.filter(d => String(d.Religion).toLowerCase().includes('islam'));
-                    const myBuddhism = subset.filter(d => String(d.Religion).toLowerCase().includes('buddhism'));
-                    if(myIslam.length > 0) globalStats.push(calcAverages(myIslam, '└ Islam', false, true));
-                    if(myBuddhism.length > 0) globalStats.push(calcAverages(myBuddhism, '└ Buddhism', false, true));
-                }
-            });
-        }
-        else if (category.type === 'normal') {
-            const uniqueValues = [...new Set(validData.map(item => item[category.col]))].filter(Boolean).sort();
-            uniqueValues.forEach(val => {
-                const subset = validData.filter(d => d[category.col] === val);
-                globalStats.push(calcAverages(subset, val));
-            });
-        }
-    });
+    // Fallback: Show loading message
+    document.getElementById('master-table-body').innerHTML = 
+        '<tr><td colspan="10" class="px-4 py-8 text-center">Loading analysis results...<br><small>If this persists, run the Python analysis pipeline.</small></td></tr>';
+}
 
-    // Min/Max for Master Table coloring
-    CONSTRUCTS.forEach(key => {
-        const values = globalStats.filter(row => !row.isSectionHeader && row.N >= 3).map(row => row[key]);
-        columnMinMax[key] = {
-            min: values.length ? Math.min(...values) : 0,
-            max: values.length ? Math.max(...values) : 0
-        };
+function switchMode(mode) {
+    currentMode = mode;
+    
+    // Update button states
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.backgroundColor = 'transparent';
+        btn.style.borderColor = 'var(--btn-inactive)';
+    });
+    
+    const activeBtn = document.getElementById(`mode-${mode}`);
+    activeBtn.classList.add('active');
+    activeBtn.style.backgroundColor = 'var(--btn-active)';
+    activeBtn.style.borderColor = 'var(--btn-active)';
+    
+    // Update theme
+    document.body.className = `${MODE_CONFIG[mode].themeClass} font-sans pb-12`;
+    document.body.style.backgroundColor = 'var(--bg-color)';
+    
+    // Update title
+    document.getElementById('table-title').textContent = MODE_CONFIG[mode].title;
+    
+    // Update table headers
+    updateTableHeaders(mode);
+    
+    // Re-render table
+    renderMasterTable();
+}
+
+function updateTableHeaders(mode) {
+    const labels = MODE_CONFIG[mode].headerLabels;
+    const headerIds = ['th-e', 'th-s', 'th-g', 'th-dt', 'th-gs', 'th-pil', 'th-bt', 'th-wtp'];
+    
+    headerIds.forEach((id, index) => {
+        const th = document.getElementById(id);
+        if (th) th.textContent = labels[index];
     });
 }
 
-function getHeatmapStyle(value, min, max) {
-    if (value === 0 || min === max) return 'background-color: #f9fafb; color: #374151;'; // gray-50
-    const intensity = (value - min) / (max - min);
-    // Base rgb for red: 220, 38, 38
-    const opacity = 0.15 + (intensity * 0.85); 
-    const textColor = opacity > 0.55 ? '#ffffff' : '#7f1d1d'; // white or very dark red
-    return `background-color: rgba(220, 38, 38, ${opacity}); color: ${textColor}; font-weight: ${opacity > 0.55 ? '600' : '500'};`;
+function getHeatmapStyle(value, mode) {
+    if (value === null || value === undefined || isNaN(value)) {
+        return 'background-color: #f9fafb; color: #9ca3af;';
+    }
+    
+    if (mode === 'alpha') {
+        // Cronbach's α specific coloring
+        if (value >= 0.80) {
+            // Highly reliable - dark blue
+            return 'background-color: #1e3a8a; color: white; font-weight: 600;';
+        } else if (value >= 0.70) {
+            // Acceptable - light blue
+            return 'background-color: #60a5fa; color: white; font-weight: 500;';
+        } else if (value >= 0.60) {
+            // Questionable - orange
+            return 'background-color: #f97316; color: white; font-weight: 500;';
+        } else {
+            // Poor - red
+            return 'background-color: #dc2626; color: white; font-weight: 600;';
+        }
+    } else if (mode === 'sem') {
+        // SEM paths - green heatmap
+        const absValue = Math.abs(value);
+        const intensity = Math.min(absValue / 0.5, 1); // Normalize assuming max β ≈ 0.5
+        const opacity = 0.15 + (intensity * 0.85);
+        const textColor = opacity > 0.55 ? '#ffffff' : '#064e3b';
+        return `background-color: rgba(5, 150, 105, ${opacity}); color: ${textColor}; font-weight: ${opacity > 0.55 ? '600' : '500'};`;
+    } else {
+        // Mean scores - red heatmap
+        const intensity = (value - 1) / 4; // Normalize 1-5 Likert scale
+        const opacity = 0.15 + (intensity * 0.85);
+        const textColor = opacity > 0.55 ? '#ffffff' : '#7f1d1d';
+        return `background-color: rgba(220, 38, 38, ${opacity}); color: ${textColor}; font-weight: ${opacity > 0.55 ? '600' : '500'};`;
+    }
 }
 
 function renderMasterTable() {
     const tbody = document.getElementById('master-table-body');
     tbody.innerHTML = '';
     
-    globalStats.forEach(row => {
-        const tr = document.createElement('tr');
-        
-        if (row.isSectionHeader) {
-            tr.innerHTML = `<td colspan="10" class="section-header px-4 py-2 text-left border border-gray-300 sticky left-0">${row.name}</td>`;
-            tbody.appendChild(tr);
-            return;
+    if (!analysisResults || !analysisResults.groups) {
+        tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center">No analysis results available. Please run the Python pipeline.</td></tr>';
+        return;
+    }
+    
+    const dataKey = MODE_CONFIG[currentMode].dataKey;
+    const groups = analysisResults.groups;
+    
+    // Calculate min/max for heatmap coloring (except for alpha mode which has fixed thresholds)
+    let columnMinMax = {};
+    if (currentMode !== 'alpha') {
+        CONSTRUCTS.forEach((key, index) => {
+            const values = groups.map(g => {
+                if (currentMode === 'sem') {
+                    return g.paths ? g.paths[SEM_PATHS[index]] : null;
+                } else {
+                    return g.means ? g.means[key] : null;
+                }
+            }).filter(v => v !== null && !isNaN(v));
+            columnMinMax[key] = {
+                min: values.length ? Math.min(...values) : 0,
+                max: values.length ? Math.max(...values) : 0
+            };
+        });
+    }
+    
+    // Group by category
+    const grouped = {
+        'Overall': [],
+        'Country': [],
+        'MGA Groups': [],
+        'Religion': [],
+        'Overseas Experience': [],
+        'Education': [],
+        'Income': [],
+        'Gender': [],
+        'Malaysia Deep-Dive': []
+    };
+    
+    groups.forEach(group => {
+        const name = group.group_name;
+        if (name === 'Overall') {
+            grouped['Overall'].push(group);
+        } else if (name.startsWith('Country:')) {
+            grouped['Country'].push(group);
+        } else if (name.startsWith('MGA:')) {
+            grouped['MGA Groups'].push(group);
+        } else if (name.startsWith('Religion:')) {
+            grouped['Religion'].push(group);
+        } else if (name.startsWith('Overseas:')) {
+            grouped['Overseas Experience'].push(group);
+        } else if (name.startsWith('Education:')) {
+            grouped['Education'].push(group);
+        } else if (name.startsWith('Income:')) {
+            grouped['Income'].push(group);
+        } else if (name.startsWith('Gender:')) {
+            grouped['Gender'].push(group);
+        } else if (name.startsWith('Malaysia')) {
+            grouped['Malaysia Deep-Dive'].push(group);
         }
-
-        tr.className = "border-b border-gray-300 hover:bg-gray-100";
-        const indentClass = row.isIndented ? "pl-8 text-sm text-gray-500" : "px-4 font-semibold text-gray-900";
+    });
+    
+    // Render sections
+    Object.entries(grouped).forEach(([sectionName, sectionGroups]) => {
+        if (sectionGroups.length === 0) return;
         
-        let html = `<td class="py-3 text-left bg-white border-r border-l border-gray-300 ${indentClass}">${row.name}</td>`;
-        html += `<td class="px-4 py-3 border-r border-gray-300 bg-gray-50">${row.N}</td>`;
+        // Section header
+        const headerRow = document.createElement('tr');
+        headerRow.innerHTML = `<td colspan="10" class="section-header px-4 py-2 text-left border sticky left-0">--- ${sectionName} ---</td>`;
+        tbody.appendChild(headerRow);
         
-        CONSTRUCTS.forEach(key => {
-            const val = row[key];
-            const style = row.N >= 3 ? getHeatmapStyle(val, columnMinMax[key].min, columnMinMax[key].max) : 'background-color: #f3f4f6; color: #9ca3af;';
-            const displayVal = val > 0 ? val.toFixed(2) : '-';
-            html += `<td class="px-3 py-3 border-r border-gray-300" style="${style}">${displayVal}</td>`;
+        // Group rows
+        sectionGroups.forEach(group => {
+            const tr = document.createElement('tr');
+            tr.className = "border-b hover:bg-gray-100";
+            tr.style.borderColor = 'var(--table-border)';
+            
+            const displayName = group.group_name.replace(/^(Country: |MGA: |Religion: |Overseas: |Education: |Income: |Gender: )/, '');
+            const isIndented = group.group_name.startsWith('Malaysia -');
+            const indentClass = isIndented ? "pl-8 text-sm" : "px-4 font-semibold";
+            
+            let html = `<td class="py-3 text-left bg-white border-r border-l ${indentClass}" style="border-color: var(--table-border); color: var(--section-text);">${displayName}</td>`;
+            html += `<td class="px-4 py-3 border-r bg-gray-50" style="border-color: var(--table-border);">${group.N}</td>`;
+            
+            if (currentMode === 'sem') {
+                SEM_PATHS.forEach(path => {
+                    const val = group.paths ? group.paths[path] : null;
+                    const style = getHeatmapStyle(val, currentMode);
+                    const displayVal = val !== null && !isNaN(val) ? val.toFixed(3) : '-';
+                    html += `<td class="px-3 py-3 border-r" style="border-color: var(--table-border); ${style}">${displayVal}</td>`;
+                });
+                // Empty cell for the 8th column (SEM has only 7 paths)
+                html += `<td class="px-3 py-3 border-r" style="border-color: var(--table-border); background-color: #f9fafb;"></td>`;
+            } else {
+                CONSTRUCTS.forEach(key => {
+                    const val = group[dataKey] ? group[dataKey][key] : null;
+                    const style = getHeatmapStyle(val, currentMode);
+                    const displayVal = val !== null && !isNaN(val) ? val.toFixed(3) : '-';
+                    html += `<td class="px-3 py-3 border-r" style="border-color: var(--table-border); ${style}">${displayVal}</td>`;
+                });
+            }
+            
+            tr.innerHTML = html;
+            tbody.appendChild(tr);
         });
-        
-        tr.innerHTML = html;
-        tbody.appendChild(tr);
     });
 }
 
-// ---------------------------
-// BRAND TABS LOGIC
-// ---------------------------
-function setupBrandTabs() {
-    const container = document.getElementById('brand-tabs-container');
-    const uniqueCountries = [...new Set(validData.map(item => item.Country))].filter(Boolean);
-    
-    // Add "All" button
-    const allBtn = document.createElement('button');
-    allBtn.className = 'tab-btn active bg-gray-800 text-white border border-gray-800 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-gray-700';
-    allBtn.textContent = 'All Countries';
-    allBtn.onclick = () => { selectTab(allBtn, 'All'); };
-    container.appendChild(allBtn);
-
-    // Add country buttons
-    uniqueCountries.forEach(country => {
-        const btn = document.createElement('button');
-        btn.className = 'tab-btn border border-gray-400 text-gray-700 px-4 py-1 rounded-full text-sm font-medium transition-colors hover:bg-gray-200';
-        btn.textContent = country;
-        btn.onclick = () => { selectTab(btn, country); };
-        container.appendChild(btn);
-    });
-
-    // Render initially for 'All'
-    renderBrandTable('All');
-}
-
-function selectTab(clickedBtn, targetCountry) {
-    document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active', 'bg-gray-800', 'text-white', 'border-gray-800');
-        b.classList.add('border-gray-400', 'text-gray-700');
-    });
-    clickedBtn.classList.remove('border-gray-400', 'text-gray-700');
-    clickedBtn.classList.add('active', 'bg-gray-800', 'text-white', 'border-gray-800');
-    renderBrandTable(targetCountry);
-}
-
-function renderBrandTable(targetCountry) {
-    const tbody = document.getElementById('brand-table-body');
-    tbody.innerHTML = '';
-    
-    // Filter data by country
-    let targetData = targetCountry === 'All' ? validData : validData.filter(d => d.Country === targetCountry);
-    
-    // Get Top 5 Brands
-    const brandCounts = {};
-    targetData.forEach(d => { if(d.Brand && d.Brand !== 'Unknown') brandCounts[d.Brand] = (brandCounts[d.Brand] || 0) + 1; });
-    const top5 = Object.entries(brandCounts).sort((a,b) => b[1] - a[1]).slice(0,5).map(e => e[0]);
-    
-    let brandStats = top5.map(brand => {
-        const subset = targetData.filter(d => d.Brand === brand);
-        return calcAverages(subset, brand);
-    });
-
-    // Min/Max for just these 5 rows to color correctly
-    brandColumnMinMax = {};
-    CONSTRUCTS.forEach(key => {
-        const values = brandStats.map(row => row[key]);
-        brandColumnMinMax[key] = {
-            min: values.length ? Math.min(...values) : 0,
-            max: values.length ? Math.max(...values) : 0
-        };
-    });
-
-    brandStats.forEach(row => {
-        const tr = document.createElement('tr');
-        tr.className = "border-b border-gray-300 hover:bg-gray-100";
-        
-        let html = `<td class="px-4 py-3 font-semibold text-left text-gray-900 bg-white border-r border-l border-gray-300">${row.name}</td>`;
-        html += `<td class="px-4 py-3 border-r border-gray-300 bg-gray-50">${row.N}</td>`;
-        
-        CONSTRUCTS.forEach(key => {
-            const val = row[key];
-            const style = getHeatmapStyle(val, brandColumnMinMax[key].min, brandColumnMinMax[key].max);
-            const displayVal = val > 0 ? val.toFixed(2) : '-';
-            html += `<td class="px-3 py-3 border-r border-gray-300" style="${style}">${displayVal}</td>`;
-        });
-        
-        tr.innerHTML = html;
-        tbody.appendChild(tr);
-    });
-}
-
+// Initialize on load
 init();
