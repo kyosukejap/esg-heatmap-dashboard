@@ -77,12 +77,10 @@ QUESTION_PATTERNS = {
     'GS3': 'GS3. I feel that many brands exaggerate their environmental and social contributions'
 }
 
-# MGA Institutional Development Groupings
-MGA_GROUPS = {
-    'East Asia': ['Japan', 'China', 'Korea', 'South Korea', 'Taiwan', 'Hong Kong', 'HK'],
-    'Upper ASEAN': ['Malaysia', 'Thailand', 'Singapore'],
-    'Middle ASEAN': ['Vietnam', 'Indonesia'],
-    'Lower ASEAN': ['Philippines', 'Myanmar', 'Cambodia', 'Laos']
+# Regional Groupings
+REGIONAL_GROUPS = {
+    'ASEAN': ['Indonesia', 'Malaysia', 'Thailand', 'Philippines', 'Vietnam'],
+    'EAST ASIA': ['Japan', 'China', 'Korea', 'South Korea']
 }
 
 def load_and_preprocess_data() -> pd.DataFrame:
@@ -361,12 +359,12 @@ def calculate_group_stats(df: pd.DataFrame, group_name: str, mapping: Dict[str, 
         'paths': paths
     }
 
-def get_mga_group(country: str) -> str:
-    """Get MGA institutional development group for a country."""
-    for group, countries in MGA_GROUPS.items():
+def get_regional_group(country: str) -> str:
+    """Get regional group for a country."""
+    for group, countries in REGIONAL_GROUPS.items():
         if country and any(c.lower() in str(country).lower() for c in countries):
             return group
-    return 'Others'
+    return None
 
 def generate_exhaustive_groups(df: pd.DataFrame, mapping: Dict[str, str]) -> List[Dict[str, Any]]:
     """Generate exhaustive demographic groupings."""
@@ -386,14 +384,13 @@ def generate_exhaustive_groups(df: pd.DataFrame, mapping: Dict[str, str]) -> Lis
             if len(country_df) >= 10:
                 results.append(calculate_group_stats(country_df, f'Country: {country}', mapping))
     
-    # 3. By MGA Institutional Development
-    print("Calculating by MGA Groups...")
+    # 3. By Regional Groups (ASEAN, EAST ASIA)
+    print("Calculating by Regional Groups...")
     if country_col:
-        df['MGA_Group'] = df[country_col].apply(get_mga_group)
-        for mga_group in ['East Asia', 'Upper ASEAN', 'Middle ASEAN', 'Lower ASEAN', 'Others']:
-            mga_df = df[df['MGA_Group'] == mga_group]
-            if len(mga_df) >= 10:
-                results.append(calculate_group_stats(mga_df, f'MGA: {mga_group}', mapping))
+        for region, region_countries in REGIONAL_GROUPS.items():
+            region_df = df[df[country_col].apply(lambda x: any(c.lower() in str(x).lower() for c in region_countries) if pd.notna(x) else False)]
+            if len(region_df) >= 10:
+                results.append(calculate_group_stats(region_df, f'Region: {region}', mapping))
     
     # 4. By Religion
     print("Calculating by Religion...")
@@ -445,32 +442,20 @@ def generate_exhaustive_groups(df: pd.DataFrame, mapping: Dict[str, str]) -> Lis
             if len(gender_df) >= 10:
                 results.append(calculate_group_stats(gender_df, f'Gender: {gender}', mapping))
     
-    # 9. Malaysia Deep-Dive (Intersectional Groups)
+    # 9. Malaysia Deep-Dive (Overall, Islam, Buddhism only)
     print("Calculating Malaysia Deep-Dive...")
     if country_col:
         malaysia_df = df[df[country_col].str.contains('Malaysia', case=False, na=False)]
         if len(malaysia_df) >= 10:
-            # Malaysia by Religion
+            # Malaysia Overall
+            results.append(calculate_group_stats(malaysia_df, 'Malaysia - Overall', mapping))
+            
+            # Malaysia by Religion (Islam, Buddhism only)
             if religion_col:
                 for religion in ['Islam', 'Buddhism']:
                     my_religion_df = malaysia_df[malaysia_df[religion_col].str.contains(religion, case=False, na=False)]
                     if len(my_religion_df) >= 5:
                         results.append(calculate_group_stats(my_religion_df, f'Malaysia - {religion}', mapping))
-            
-            # Malaysia by Income (High/Low)
-            if income_col:
-                income_values = malaysia_df[income_col].dropna().unique()
-                for income in income_values:
-                    my_income_df = malaysia_df[malaysia_df[income_col] == income]
-                    if len(my_income_df) >= 5:
-                        results.append(calculate_group_stats(my_income_df, f'Malaysia - Income: {income}', mapping))
-            
-            # Malaysia by Gender
-            if gender_col:
-                for gender in ['Male', 'Female']:
-                    my_gender_df = malaysia_df[malaysia_df[gender_col].str.contains(gender, case=False, na=False)]
-                    if len(my_gender_df) >= 5:
-                        results.append(calculate_group_stats(my_gender_df, f'Malaysia - {gender}', mapping))
     
     return results
 
