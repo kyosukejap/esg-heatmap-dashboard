@@ -1,0 +1,1689 @@
+{
+  "generated_at": "2026-07-20T19:40:22.794823",
+  "total_groups": 51,
+  "groups": [
+    {
+      "group_name": "Overall",
+      "N": 915,
+      "means": {
+        "E": 3.613,
+        "S": 3.687,
+        "G": 3.834,
+        "PIL": 3.853,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.87,
+        "GS": 3.503
+      },
+      "alphas": {
+        "E": 0.871,
+        "S": 0.845,
+        "G": 0.83,
+        "PIL": 0.848,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.823,
+        "GS": 0.843
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Malaysia",
+      "N": 272,
+      "means": {
+        "E": 3.624,
+        "S": 3.67,
+        "G": 3.805,
+        "PIL": 3.876,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.892,
+        "GS": 3.55
+      },
+      "alphas": {
+        "E": 0.88,
+        "S": 0.834,
+        "G": 0.804,
+        "PIL": 0.826,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.814,
+        "GS": 0.863
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Japan",
+      "N": 28,
+      "means": {
+        "E": 3.881,
+        "S": 3.583,
+        "G": 3.821,
+        "PIL": 4.012,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.917,
+        "GS": 3.44
+      },
+      "alphas": {
+        "E": 0.959,
+        "S": 0.885,
+        "G": 0.895,
+        "PIL": 0.92,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.904,
+        "GS": 0.782
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Philippines",
+      "N": 124,
+      "means": {
+        "E": 3.648,
+        "S": 3.903,
+        "G": 3.968,
+        "PIL": 3.882,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.078,
+        "GS": 3.376
+      },
+      "alphas": {
+        "E": 0.895,
+        "S": 0.883,
+        "G": 0.866,
+        "PIL": 0.886,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.795,
+        "GS": 0.878
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: China (Mainland)",
+      "N": 58,
+      "means": {
+        "E": 3.655,
+        "S": 3.523,
+        "G": 3.776,
+        "PIL": 3.684,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.799,
+        "GS": 3.299
+      },
+      "alphas": {
+        "E": 0.835,
+        "S": 0.723,
+        "G": 0.778,
+        "PIL": 0.839,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.745,
+        "GS": 0.832
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Indonesia",
+      "N": 119,
+      "means": {
+        "E": 3.515,
+        "S": 3.647,
+        "G": 3.723,
+        "PIL": 3.739,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.868,
+        "GS": 3.527
+      },
+      "alphas": {
+        "E": 0.854,
+        "S": 0.879,
+        "G": 0.878,
+        "PIL": 0.872,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.882,
+        "GS": 0.825
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Thailand",
+      "N": 117,
+      "means": {
+        "E": 3.684,
+        "S": 3.772,
+        "G": 4.026,
+        "PIL": 3.923,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.906,
+        "GS": 3.541
+      },
+      "alphas": {
+        "E": 0.808,
+        "S": 0.858,
+        "G": 0.824,
+        "PIL": 0.789,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.817,
+        "GS": 0.815
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Vietnam",
+      "N": 125,
+      "means": {
+        "E": 3.613,
+        "S": 3.701,
+        "G": 3.803,
+        "PIL": 3.976,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.797,
+        "GS": 3.555
+      },
+      "alphas": {
+        "E": 0.877,
+        "S": 0.825,
+        "G": 0.793,
+        "PIL": 0.835,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.828,
+        "GS": 0.821
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: South Korea",
+      "N": 30,
+      "means": {
+        "E": 3.156,
+        "S": 3.222,
+        "G": 3.4,
+        "PIL": 3.444,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.467,
+        "GS": 3.456
+      },
+      "alphas": {
+        "E": 0.874,
+        "S": 0.828,
+        "G": 0.787,
+        "PIL": 0.832,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.557,
+        "GS": 0.768
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Country: Singapore",
+      "N": 12,
+      "means": {
+        "E": 4.028,
+        "S": 3.806,
+        "G": 4.056,
+        "PIL": 4.0,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.056,
+        "GS": 3.861
+      },
+      "alphas": {
+        "E": 0.602,
+        "S": 0.896,
+        "G": 0.431,
+        "PIL": 0.861,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.92,
+        "GS": 0.92
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "MGA: East Asia",
+      "N": 126,
+      "means": {
+        "E": 3.561,
+        "S": 3.45,
+        "G": 3.706,
+        "PIL": 3.722,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.72,
+        "GS": 3.365
+      },
+      "alphas": {
+        "E": 0.901,
+        "S": 0.807,
+        "G": 0.831,
+        "PIL": 0.875,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.767,
+        "GS": 0.815
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "MGA: Upper ASEAN",
+      "N": 401,
+      "means": {
+        "E": 3.653,
+        "S": 3.704,
+        "G": 3.877,
+        "PIL": 3.894,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.901,
+        "GS": 3.557
+      },
+      "alphas": {
+        "E": 0.861,
+        "S": 0.841,
+        "G": 0.81,
+        "PIL": 0.814,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.816,
+        "GS": 0.849
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "MGA: Middle ASEAN",
+      "N": 244,
+      "means": {
+        "E": 3.566,
+        "S": 3.675,
+        "G": 3.764,
+        "PIL": 3.861,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.832,
+        "GS": 3.541
+      },
+      "alphas": {
+        "E": 0.866,
+        "S": 0.854,
+        "G": 0.836,
+        "PIL": 0.856,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.856,
+        "GS": 0.821
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "MGA: Lower ASEAN",
+      "N": 135,
+      "means": {
+        "E": 3.63,
+        "S": 3.884,
+        "G": 3.956,
+        "PIL": 3.847,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.03,
+        "GS": 3.42
+      },
+      "alphas": {
+        "E": 0.875,
+        "S": 0.872,
+        "G": 0.866,
+        "PIL": 0.876,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.816,
+        "GS": 0.878
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Christianity",
+      "N": 179,
+      "means": {
+        "E": 3.501,
+        "S": 3.661,
+        "G": 3.842,
+        "PIL": 3.821,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.87,
+        "GS": 3.495
+      },
+      "alphas": {
+        "E": 0.885,
+        "S": 0.866,
+        "G": 0.856,
+        "PIL": 0.862,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.84,
+        "GS": 0.883
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Buddhism",
+      "N": 266,
+      "means": {
+        "E": 3.685,
+        "S": 3.754,
+        "G": 3.937,
+        "PIL": 3.929,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.946,
+        "GS": 3.526
+      },
+      "alphas": {
+        "E": 0.861,
+        "S": 0.845,
+        "G": 0.831,
+        "PIL": 0.844,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.795,
+        "GS": 0.809
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Prefer not to say",
+      "N": 63,
+      "means": {
+        "E": 3.455,
+        "S": 3.635,
+        "G": 3.804,
+        "PIL": 3.91,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.767,
+        "GS": 3.36
+      },
+      "alphas": {
+        "E": 0.879,
+        "S": 0.815,
+        "G": 0.818,
+        "PIL": 0.834,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.864,
+        "GS": 0.869
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: No religion",
+      "N": 194,
+      "means": {
+        "E": 3.619,
+        "S": 3.582,
+        "G": 3.753,
+        "PIL": 3.84,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.737,
+        "GS": 3.515
+      },
+      "alphas": {
+        "E": 0.861,
+        "S": 0.816,
+        "G": 0.803,
+        "PIL": 0.841,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.824,
+        "GS": 0.818
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Islam",
+      "N": 168,
+      "means": {
+        "E": 3.649,
+        "S": 3.734,
+        "G": 3.808,
+        "PIL": 3.798,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.952,
+        "GS": 3.528
+      },
+      "alphas": {
+        "E": 0.88,
+        "S": 0.871,
+        "G": 0.806,
+        "PIL": 0.838,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.825,
+        "GS": 0.883
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Other",
+      "N": 34,
+      "means": {
+        "E": 3.775,
+        "S": 3.804,
+        "G": 3.706,
+        "PIL": 3.745,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.971,
+        "GS": 3.52
+      },
+      "alphas": {
+        "E": 0.856,
+        "S": 0.839,
+        "G": 0.884,
+        "PIL": 0.871,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.756,
+        "GS": 0.688
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Religion: Hinduism",
+      "N": 11,
+      "means": {
+        "E": 3.424,
+        "S": 3.515,
+        "G": 3.636,
+        "PIL": 3.606,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.394,
+        "GS": 3.273
+      },
+      "alphas": {
+        "E": 0.671,
+        "S": 0.733,
+        "G": 0.882,
+        "PIL": 0.887,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.851,
+        "GS": 0.864
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Overseas: Yes",
+      "N": 403,
+      "means": {
+        "E": 3.55,
+        "S": 3.559,
+        "G": 3.756,
+        "PIL": 3.746,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.743,
+        "GS": 3.524
+      },
+      "alphas": {
+        "E": 0.871,
+        "S": 0.842,
+        "G": 0.836,
+        "PIL": 0.857,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.846,
+        "GS": 0.843
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Overseas: No",
+      "N": 512,
+      "means": {
+        "E": 3.662,
+        "S": 3.787,
+        "G": 3.896,
+        "PIL": 3.937,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.97,
+        "GS": 3.488
+      },
+      "alphas": {
+        "E": 0.87,
+        "S": 0.843,
+        "G": 0.822,
+        "PIL": 0.835,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.79,
+        "GS": 0.843
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Education: Bachelor's degree",
+      "N": 574,
+      "means": {
+        "E": 3.618,
+        "S": 3.713,
+        "G": 3.866,
+        "PIL": 3.872,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.895,
+        "GS": 3.53
+      },
+      "alphas": {
+        "E": 0.867,
+        "S": 0.831,
+        "G": 0.814,
+        "PIL": 0.842,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.807,
+        "GS": 0.838
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Education: Master's degree",
+      "N": 161,
+      "means": {
+        "E": 3.551,
+        "S": 3.602,
+        "G": 3.77,
+        "PIL": 3.805,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.805,
+        "GS": 3.613
+      },
+      "alphas": {
+        "E": 0.889,
+        "S": 0.866,
+        "G": 0.825,
+        "PIL": 0.836,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.845,
+        "GS": 0.832
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Education: Prefer not to say",
+      "N": 48,
+      "means": {
+        "E": 3.597,
+        "S": 3.618,
+        "G": 3.715,
+        "PIL": 3.653,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.778,
+        "GS": 3.069
+      },
+      "alphas": {
+        "E": 0.888,
+        "S": 0.87,
+        "G": 0.894,
+        "PIL": 0.874,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.922,
+        "GS": 0.837
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Education: Vocational / diploma",
+      "N": 67,
+      "means": {
+        "E": 3.776,
+        "S": 3.791,
+        "G": 3.905,
+        "PIL": 4.015,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.995,
+        "GS": 3.313
+      },
+      "alphas": {
+        "E": 0.867,
+        "S": 0.859,
+        "G": 0.829,
+        "PIL": 0.849,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.806,
+        "GS": 0.862
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Education: High school or below",
+      "N": 57,
+      "means": {
+        "E": 3.538,
+        "S": 3.602,
+        "G": 3.725,
+        "PIL": 3.754,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.784,
+        "GS": 3.52
+      },
+      "alphas": {
+        "E": 0.87,
+        "S": 0.878,
+        "G": 0.891,
+        "PIL": 0.884,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.844,
+        "GS": 0.865
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $3,000 \u2013 $4,999",
+      "N": 69,
+      "means": {
+        "E": 3.589,
+        "S": 3.647,
+        "G": 3.836,
+        "PIL": 3.841,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.725,
+        "GS": 3.585
+      },
+      "alphas": {
+        "E": 0.912,
+        "S": 0.86,
+        "G": 0.843,
+        "PIL": 0.858,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.854,
+        "GS": 0.866
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $2,000 \u2013 $2,999",
+      "N": 108,
+      "means": {
+        "E": 3.531,
+        "S": 3.531,
+        "G": 3.704,
+        "PIL": 3.716,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.688,
+        "GS": 3.586
+      },
+      "alphas": {
+        "E": 0.885,
+        "S": 0.837,
+        "G": 0.836,
+        "PIL": 0.881,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.776,
+        "GS": 0.857
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: Under $500",
+      "N": 95,
+      "means": {
+        "E": 3.575,
+        "S": 3.758,
+        "G": 3.944,
+        "PIL": 3.926,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.891,
+        "GS": 3.579
+      },
+      "alphas": {
+        "E": 0.902,
+        "S": 0.871,
+        "G": 0.864,
+        "PIL": 0.851,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.816,
+        "GS": 0.87
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: Prefer not to say",
+      "N": 234,
+      "means": {
+        "E": 3.664,
+        "S": 3.725,
+        "G": 3.909,
+        "PIL": 3.885,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.933,
+        "GS": 3.413
+      },
+      "alphas": {
+        "E": 0.872,
+        "S": 0.851,
+        "G": 0.843,
+        "PIL": 0.839,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.857,
+        "GS": 0.844
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $1,500 \u2013 $1,999",
+      "N": 107,
+      "means": {
+        "E": 3.523,
+        "S": 3.579,
+        "G": 3.72,
+        "PIL": 3.829,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.757,
+        "GS": 3.614
+      },
+      "alphas": {
+        "E": 0.842,
+        "S": 0.849,
+        "G": 0.707,
+        "PIL": 0.831,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.835,
+        "GS": 0.822
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $500 \u2013 $999",
+      "N": 142,
+      "means": {
+        "E": 3.657,
+        "S": 3.805,
+        "G": 3.831,
+        "PIL": 3.89,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.918,
+        "GS": 3.362
+      },
+      "alphas": {
+        "E": 0.816,
+        "S": 0.798,
+        "G": 0.834,
+        "PIL": 0.812,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.759,
+        "GS": 0.779
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $1,000 \u2013 $1,499",
+      "N": 126,
+      "means": {
+        "E": 3.608,
+        "S": 3.693,
+        "G": 3.852,
+        "PIL": 3.849,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.974,
+        "GS": 3.492
+      },
+      "alphas": {
+        "E": 0.884,
+        "S": 0.84,
+        "G": 0.828,
+        "PIL": 0.862,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.834,
+        "GS": 0.871
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Income: $5,000 \u2013 $9,999",
+      "N": 27,
+      "means": {
+        "E": 3.815,
+        "S": 3.679,
+        "G": 3.852,
+        "PIL": 3.877,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.025,
+        "GS": 3.802
+      },
+      "alphas": {
+        "E": 0.825,
+        "S": 0.903,
+        "G": 0.894,
+        "PIL": 0.923,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.82,
+        "GS": 0.845
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Gender: Female",
+      "N": 768,
+      "means": {
+        "E": 3.586,
+        "S": 3.683,
+        "G": 3.832,
+        "PIL": 3.856,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.868,
+        "GS": 3.475
+      },
+      "alphas": {
+        "E": 0.871,
+        "S": 0.838,
+        "G": 0.825,
+        "PIL": 0.847,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.828,
+        "GS": 0.84
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Gender: Male",
+      "N": 125,
+      "means": {
+        "E": 3.819,
+        "S": 3.749,
+        "G": 3.864,
+        "PIL": 3.851,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.936,
+        "GS": 3.715
+      },
+      "alphas": {
+        "E": 0.854,
+        "S": 0.875,
+        "G": 0.857,
+        "PIL": 0.856,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.781,
+        "GS": 0.86
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Gender: Prefer not to say",
+      "N": 18,
+      "means": {
+        "E": 3.426,
+        "S": 3.519,
+        "G": 3.704,
+        "PIL": 3.796,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.611,
+        "GS": 3.222
+      },
+      "alphas": {
+        "E": 0.924,
+        "S": 0.909,
+        "G": 0.803,
+        "PIL": 0.809,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.853,
+        "GS": 0.795
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Islam",
+      "N": 97,
+      "means": {
+        "E": 3.691,
+        "S": 3.722,
+        "G": 3.811,
+        "PIL": 3.838,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.942,
+        "GS": 3.546
+      },
+      "alphas": {
+        "E": 0.907,
+        "S": 0.82,
+        "G": 0.758,
+        "PIL": 0.817,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.798,
+        "GS": 0.908
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Buddhism",
+      "N": 107,
+      "means": {
+        "E": 3.642,
+        "S": 3.713,
+        "G": 3.832,
+        "PIL": 3.916,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.984,
+        "GS": 3.583
+      },
+      "alphas": {
+        "E": 0.851,
+        "S": 0.82,
+        "G": 0.81,
+        "PIL": 0.818,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.745,
+        "GS": 0.819
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $3,000 \u2013 $4,999",
+      "N": 31,
+      "means": {
+        "E": 3.581,
+        "S": 3.624,
+        "G": 3.828,
+        "PIL": 3.828,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.742,
+        "GS": 3.602
+      },
+      "alphas": {
+        "E": 0.917,
+        "S": 0.833,
+        "G": 0.761,
+        "PIL": 0.709,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.817,
+        "GS": 0.86
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $1,500 \u2013 $1,999",
+      "N": 39,
+      "means": {
+        "E": 3.667,
+        "S": 3.709,
+        "G": 3.821,
+        "PIL": 4.009,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.974,
+        "GS": 3.718
+      },
+      "alphas": {
+        "E": 0.849,
+        "S": 0.779,
+        "G": 0.754,
+        "PIL": 0.838,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.759,
+        "GS": 0.905
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $500 \u2013 $999",
+      "N": 16,
+      "means": {
+        "E": 3.667,
+        "S": 3.854,
+        "G": 3.812,
+        "PIL": 4.042,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.25,
+        "GS": 3.146
+      },
+      "alphas": {
+        "E": 0.808,
+        "S": 0.651,
+        "G": 0.919,
+        "PIL": 0.943,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.74,
+        "GS": 0.885
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $1,000 \u2013 $1,499",
+      "N": 34,
+      "means": {
+        "E": 3.598,
+        "S": 3.676,
+        "G": 3.765,
+        "PIL": 3.882,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.99,
+        "GS": 3.275
+      },
+      "alphas": {
+        "E": 0.896,
+        "S": 0.803,
+        "G": 0.792,
+        "PIL": 0.661,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.706,
+        "GS": 0.821
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $2,000 \u2013 $2,999",
+      "N": 48,
+      "means": {
+        "E": 3.618,
+        "S": 3.597,
+        "G": 3.806,
+        "PIL": 3.778,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.771,
+        "GS": 3.576
+      },
+      "alphas": {
+        "E": 0.897,
+        "S": 0.845,
+        "G": 0.806,
+        "PIL": 0.884,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.739,
+        "GS": 0.853
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: Under $500",
+      "N": 16,
+      "means": {
+        "E": 3.5,
+        "S": 3.667,
+        "G": 3.667,
+        "PIL": 3.938,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.792,
+        "GS": 3.604
+      },
+      "alphas": {
+        "E": 0.892,
+        "S": 0.871,
+        "G": 0.834,
+        "PIL": 0.781,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.875,
+        "GS": 0.895
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: Prefer not to say",
+      "N": 73,
+      "means": {
+        "E": 3.584,
+        "S": 3.667,
+        "G": 3.817,
+        "PIL": 3.822,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.817,
+        "GS": 3.534
+      },
+      "alphas": {
+        "E": 0.869,
+        "S": 0.89,
+        "G": 0.82,
+        "PIL": 0.798,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.877,
+        "GS": 0.846
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Income: $5,000 \u2013 $9,999",
+      "N": 13,
+      "means": {
+        "E": 3.872,
+        "S": 3.769,
+        "G": 3.974,
+        "PIL": 4.0,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 4.205,
+        "GS": 3.949
+      },
+      "alphas": {
+        "E": 0.84,
+        "S": 0.786,
+        "G": 0.829,
+        "PIL": 0.913,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.887,
+        "GS": 0.801
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Male",
+      "N": 266,
+      "means": {
+        "E": 3.632,
+        "S": 3.677,
+        "G": 3.808,
+        "PIL": 3.881,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.906,
+        "GS": 3.546
+      },
+      "alphas": {
+        "E": 0.879,
+        "S": 0.832,
+        "G": 0.804,
+        "PIL": 0.827,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.807,
+        "GS": 0.864
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    },
+    {
+      "group_name": "Malaysia - Female",
+      "N": 216,
+      "means": {
+        "E": 3.585,
+        "S": 3.659,
+        "G": 3.778,
+        "PIL": 3.914,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 3.898,
+        "GS": 3.472
+      },
+      "alphas": {
+        "E": 0.876,
+        "S": 0.812,
+        "G": 0.777,
+        "PIL": 0.821,
+        "BT": NaN,
+        "WTP": NaN,
+        "DT": 0.811,
+        "GS": 0.861
+      },
+      "paths": {
+        "E->PIL": NaN,
+        "S->PIL": NaN,
+        "G->PIL": NaN,
+        "PIL->BT": NaN,
+        "DT->BT": NaN,
+        "GS->BT": NaN,
+        "BT->WTP": NaN
+      }
+    }
+  ]
+}

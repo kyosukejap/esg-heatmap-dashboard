@@ -12,9 +12,11 @@ from typing import Dict, List, Any
 import semopy
 from semopy import Model
 import pingouin as pg
+import ssl
+import urllib.request
 
 # Google Sheets CSV URL
-CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrYW2_Bg-WZR7PaiBwMdOuS_zEFec0X9RHyyTT3BW6dHlb7-b_2rlmthWs0dRk-QMHjdbshVhH3o02/pub?gid=1172529401&single=true&output=csv'
+CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrYW2_Bg-WZR7PaiBwMdOuS_zEFec0X9RHyyTT3BW6dHlb7-b_2rlmthWs0dRk-QMHjdbshVhH3o02/pub?gid=1062142166&single=true&output=csv'
 
 # SEM Model Specification (E/S/G -> PIL -> BT -> WTP)
 SEM_MODEL = """
@@ -86,15 +88,35 @@ MGA_GROUPS = {
 def load_and_preprocess_data() -> pd.DataFrame:
     """Load CSV and preprocess data."""
     print("Loading data from Google Sheets...")
-    df = pd.read_csv(CSV_URL)
+    
+    # Create SSL context to bypass certificate verification on macOS
+    ssl_context = ssl.create_default_context()
+    ssl_context.check_hostname = False
+    ssl_context.verify_mode = ssl.CERT_NONE
+    
+    # Download the CSV using urllib with SSL context
+    with urllib.request.urlopen(CSV_URL, context=ssl_context) as response:
+        csv_data = response.read().decode('utf-8')
+    
+    print(f"CSV data length: {len(csv_data)}")
+    print(f"First 500 chars: {csv_data[:500]}")
+    
+    # Read from string
+    from io import StringIO
+    df = pd.read_csv(StringIO(csv_data))
+    
+    print(f"DataFrame shape: {df.shape}")
+    print(f"DataFrame columns: {df.columns.tolist()[:10]}")
     
     # Filter for valid responses (Q6_Screening = "Yes")
-    q6_col = find_column(df, ['q6', 'screening'])
+    q6_col = find_column(df, ['Q6. Have you noticed'])
+    print(f"Q6 column found: {q6_col}")
     if q6_col:
         df = df[df[q6_col].astype(str).str.lower().isin(['yes', 'true', '1'])]
     
     # Filter for timestamp presence
-    df = df[df.columns[df.columns.str.contains('タイムスタンプ', case=False, na=False)]]
+    if 'タイムスタンプ' in df.columns:
+        df = df[df['タイムスタンプ'].notna()]
     
     print(f"Loaded {len(df)} valid responses")
     return df
@@ -111,20 +133,80 @@ def map_columns(df: pd.DataFrame) -> Dict[str, str]:
     """Map Google Forms column names to standard keys."""
     mapping = {}
     
-    # Map construct items
-    for item_key, pattern in QUESTION_PATTERNS.items():
-        col = find_column(df, [pattern])
-        if col:
-            mapping[item_key] = col
+    print(f"Total columns in CSV: {len(df.columns)}")
+    print(f"First 5 columns: {df.columns[:5].tolist()}")
     
-    # Map demographic columns
-    mapping['Country'] = find_column(df, ['country', 'region', 'Q2'])
-    mapping['Q3_Overseas'] = find_column(df, ['lived outside', 'abroad', 'Q3'])
-    mapping['D3_Education'] = find_column(df, ['education', 'degree', 'D3'])
-    mapping['D4_Income'] = find_column(df, ['income', 'D4'])
-    mapping['D1_Gender'] = find_column(df, ['gender', 'D1'])
-    mapping['D2_Religion'] = find_column(df, ['religion', 'D2'])
+    # Map construct items - use exact column names from CSV
+    for col in df.columns:
+        col_str = str(col)
+        if 'E1. This brand makes a strong effort to reduce its environmental impact' in col_str:
+            mapping['E1'] = col
+        elif 'E2. This brand uses eco-friendly materials' in col_str:
+            mapping['E2'] = col
+        elif 'E3. This brand actively participates in environmental protection' in col_str:
+            mapping['E3'] = col
+        elif 'S1. This brand actively contributes to the well-being of the local community' in col_str:
+            mapping['S1'] = col
+        elif 'S2. This brand is known for treating its employees' in col_str:
+            mapping['S2'] = col
+        elif 'S3. This brand demonstrates a strong commitment to social responsibility' in col_str:
+            mapping['S3'] = col
+        elif 'G1. This brand operates with high ethical standards' in col_str:
+            mapping['G1'] = col
+        elif 'G2. This brand responsibly manages customer data' in col_str:
+            mapping['G2'] = col
+        elif 'G3. This brand is managed in a fair, honest' in col_str:
+            mapping['G3'] = col
+        elif 'DT1. This brand effectively uses digital platforms' in col_str:
+            mapping['DT1'] = col
+        elif 'DT2. Through this brand\'s apps, website, or social media' in col_str:
+            mapping['DT2'] = col
+        elif 'DT3. This brand\'s digital presence makes it easy' in col_str:
+            mapping['DT3'] = col
+        elif 'GS1. I believe most corporate environmental claims are just for marketing' in col_str:
+            mapping['GS1'] = col
+        elif 'GS2. I often doubt the truthfulness of companies\' sustainability' in col_str:
+            mapping['GS2'] = col
+        elif 'GS3. I feel that many brands exaggerate' in col_str:
+            mapping['GS3'] = col
+        elif 'PIL1. This brand\'s activities align well' in col_str:
+            mapping['PIL1'] = col
+        elif 'PIL2. This brand meets the regulatory' in col_str:
+            mapping['PIL2'] = col
+        elif 'PIL3. In my country, this brand\'s business practices' in col_str:
+            mapping['PIL3'] = col
+        elif 'BT1. I trust this brand to meet my expectations' in col_str:
+            mapping['BT1'] = col
+        elif 'BT2. I have full confidence in this brand' in col_str:
+            mapping['BT2'] = col
+        elif 'BT3. This brand is honest and sincere' in col_str:
+            mapping['BT3'] = col
+        elif 'BT4. This brand never disappoints me' in col_str:
+            mapping['BT4'] = col
+        elif 'WTP1. I am willing to pay a higher price' in col_str:
+            mapping['WTP1'] = col
+        elif 'WTP2. I would continue to buy this brand' in col_str:
+            mapping['WTP2'] = col
+        elif 'WTP3. It is acceptable to pay more' in col_str:
+            mapping['WTP3'] = col
     
+    # Map demographic columns - use exact column names
+    for col in df.columns:
+        col_str = str(col)
+        if 'Q2. Which country/region' in col_str and 'primarily identify' in col_str:
+            mapping['Country'] = col
+        elif 'Q3. Have you ever lived outside' in col_str:
+            mapping['Q3_Overseas'] = col
+        elif 'D3. What is the highest level of education' in col_str:
+            mapping['D3_Education'] = col
+        elif 'D4. What is your approximate monthly income' in col_str:
+            mapping['D4_Income'] = col
+        elif 'D1. What is your gender' in col_str:
+            mapping['D1_Gender'] = col
+        elif 'D2. What is your religion' in col_str:
+            mapping['D2_Religion'] = col
+    
+    print(f"Column mapping: {mapping}")
     return mapping
 
 def likert_to_numeric(val) -> float:
@@ -159,7 +241,7 @@ def calculate_construct_scores(df: pd.DataFrame, mapping: Dict[str, str]) -> pd.
         item_cols = [mapping.get(item) for item in items if mapping.get(item)]
         if item_cols:
             # Convert to numeric and calculate mean
-            item_data = df[item_cols].applymap(likert_to_numeric)
+            item_data = df[item_cols].map(likert_to_numeric)
             df[f'Score_{construct}'] = item_data.mean(axis=1, skipna=True)
     
     return df
@@ -171,7 +253,7 @@ def calculate_cronbach_alpha(df: pd.DataFrame, mapping: Dict[str, str]) -> Dict[
     for construct, items in CONSTRUCT_ITEMS.items():
         item_cols = [mapping.get(item) for item in items if mapping.get(item)]
         if item_cols and len(item_cols) >= 2:
-            item_data = df[item_cols].applymap(likert_to_numeric)
+            item_data = df[item_cols].map(likert_to_numeric)
             item_data = item_data.dropna()
             
             if len(item_data) > 0:
