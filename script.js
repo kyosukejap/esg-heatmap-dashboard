@@ -163,15 +163,22 @@ function renderMasterTable() {
         'Overseas Experience': [],
         'Education': [],
         'Income': [],
-        'Gender': [],
-        'Malaysia Deep-Dive': []
+        'Gender': []
     };
+    
+    const targetCountries = ['Malaysia', 'Indonesia', 'Thailand', 'Philippines', 'Vietnam'];
     
     groups.forEach(group => {
         const name = group.group_name;
-        if (name === 'Overall') {
+        if (name === 'Overall' || name.startsWith('Region:')) {
             grouped['Overall'].push(group);
         } else if (name.startsWith('Country:')) {
+            const countryName = name.replace('Country: ', '');
+            if (targetCountries.some(c => countryName.includes(c))) {
+                grouped['Country'].push(group);
+            }
+        } else if (name.startsWith('Malaysia -')) {
+            // Add Malaysia subgroups to Country section
             grouped['Country'].push(group);
         } else if (name.startsWith('MGA:')) {
             grouped['MGA Groups'].push(group);
@@ -185,8 +192,6 @@ function renderMasterTable() {
             grouped['Income'].push(group);
         } else if (name.startsWith('Gender:')) {
             grouped['Gender'].push(group);
-        } else if (name.startsWith('Malaysia')) {
-            grouped['Malaysia Deep-Dive'].push(group);
         }
     });
     
