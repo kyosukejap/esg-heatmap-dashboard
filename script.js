@@ -34,12 +34,14 @@ async function init() {
         const response = await fetch('analysis_results.json');
         if (response.ok) {
             analysisResults = await response.json();
-            console.log('Loaded analysis results from Python pipeline');
+            console.log('Loaded analysis results from Python pipeline', analysisResults);
             renderMasterTable();
             return;
+        } else {
+            console.error('Failed to load analysis_results.json:', response.status, response.statusText);
         }
     } catch (e) {
-        console.log('Could not load analysis_results.json, using fallback');
+        console.error('Error loading analysis_results.json:', e);
     }
     
     // Fallback: Show loading message
