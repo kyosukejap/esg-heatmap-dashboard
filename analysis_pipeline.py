@@ -175,19 +175,20 @@ def map_columns(df: pd.DataFrame) -> Dict[str, str]:
             mapping['PIL2'] = col
         elif 'PIL3. In my country, this brand\'s business practices' in col_str:
             mapping['PIL3'] = col
-        elif 'BT1. I trust this brand to meet my expectations' in col_str:
+        # Try both versions of BT and WTP (with and without .1 suffix)
+        elif 'BT1. I trust this brand to meet my expectations' in col_str and '.1' not in col_str:
             mapping['BT1'] = col
-        elif 'BT2. I have full confidence in this brand' in col_str:
+        elif 'BT2. I have full confidence in this brand' in col_str and '.1' not in col_str:
             mapping['BT2'] = col
-        elif 'BT3. This brand is honest and sincere' in col_str:
+        elif 'BT3. This brand is honest and sincere' in col_str and '.1' not in col_str:
             mapping['BT3'] = col
-        elif 'BT4. This brand never disappoints me' in col_str:
+        elif 'BT4. This brand never disappoints me' in col_str and '.1' not in col_str:
             mapping['BT4'] = col
-        elif 'WTP1. I am willing to pay a higher price' in col_str:
+        elif 'WTP1. I am willing to pay a higher price' in col_str and '.1' not in col_str:
             mapping['WTP1'] = col
-        elif 'WTP2. I would continue to buy this brand' in col_str:
+        elif 'WTP2. I would continue to buy this brand' in col_str and '.1' not in col_str:
             mapping['WTP2'] = col
-        elif 'WTP3. It is acceptable to pay more' in col_str:
+        elif 'WTP3. It is acceptable to pay more' in col_str and '.1' not in col_str:
             mapping['WTP3'] = col
     
     # Map demographic columns - use exact column names
@@ -214,7 +215,7 @@ def likert_to_numeric(val) -> float:
     if pd.isna(val):
         return np.nan
     
-    val_str = str(val).lower()
+    val_str = str(val).lower().strip()
     
     # Common Likert scale mappings
     likert_map = {
@@ -273,19 +274,27 @@ def calculate_sem_paths(df: pd.DataFrame, mapping: Dict[str, str]) -> Dict[str, 
     """Calculate SEM path coefficients using semopy."""
     paths = {}
     
-    # Prepare data for SEM
+    # Prepare data for SEM using the mapped columns
     sem_data = pd.DataFrame()
     
-    # Map columns to SEM variable names
-    for item_key, pattern in QUESTION_PATTERNS.items():
+    # Use the mapped columns directly
+    for item_key in ['E1', 'E2', 'E3', 'S1', 'S2', 'S3', 'G1', 'G2', 'G3', 
+                     'PIL1', 'PIL2', 'PIL3', 'BT1', 'BT2', 'BT3', 'BT4',
+                     'WTP1', 'WTP2', 'WTP3', 'DT1', 'DT2', 'DT3', 'GS1', 'GS2', 'GS3']:
         col = mapping.get(item_key)
         if col:
             sem_data[item_key] = df[col].apply(likert_to_numeric)
     
+    print(f"SEM data before dropna: {sem_data.shape}")
+    print(f"Sample values: {sem_data.iloc[0] if len(sem_data) > 0 else 'No data'}")
+    
     # Drop rows with missing values
     sem_data = sem_data.dropna()
     
+    print(f"SEM data shape: {sem_data.shape}")
+    
     if len(sem_data) < 50:  # Minimum sample size for SEM
+        print(f"Sample size {len(sem_data)} too small for SEM")
         return {key: np.nan for key in ['E->PIL', 'S->PIL', 'G->PIL', 'PIL->BT', 'DT->BT', 'GS->BT', 'BT->WTP']}
     
     try:
@@ -293,26 +302,36 @@ def calculate_sem_paths(df: pd.DataFrame, mapping: Dict[str, str]) -> Dict[str, 
         results = model.fit(sem_data)
         estimates = model.inspect()
         
-        # Extract path coefficients
+        print(f"SEM estimates columns: {estimates.columns.tolist()}")
+        print(f"SEM estimates shape: {estimates.shape}")
+        print(f"SEM estimates sample:\n{estimates.head(20)}")
+        
+        # Extract path coefficients (semopy uses format: lval ~ rval)
         path_map = {
-            'E -> PIL': 'E->PIL',
-            'S -> PIL': 'S->PIL',
-            'G -> PIL': 'G->PIL',
-            'PIL -> BT': 'PIL->BT',
-            'DT -> BT': 'DT->BT',
-            'GS -> BT': 'GS->BT',
-            'BT -> WTP': 'BT->WTP'
+            'PIL ~ E': 'E->PIL',
+            'PIL ~ S': 'S->PIL',
+            'PIL ~ G': 'G->PIL',
+            'BT ~ PIL': 'PIL->BT',
+            'BT ~ DT': 'DT->BT',
+            'BT ~ GS': 'GS->BT',
+            'WTP ~ BT': 'BT->WTP'
         }
         
         for sem_path, output_key in path_map.items():
-            path_row = estimates[estimates['lval'] == sem_path.split(' -> ')[0]]
-            path_row = path_row[path_row['rval'] == sem_path.split(' -> ')[1]]
+            lval = sem_path.split(' ~ ')[0]
+            rval = sem_path.split(' ~ ')[1]
+            path_row = estimates[estimates['lval'] == lval]
+            path_row = path_row[path_row['rval'] == rval]
             if len(path_row) > 0:
                 paths[output_key] = round(float(path_row.iloc[0]['Estimate']), 3)
+                print(f"{output_key}: {paths[output_key]}")
             else:
                 paths[output_key] = np.nan
+                print(f"{output_key}: Not found in estimates (lval={lval}, rval={rval})")
     except Exception as e:
         print(f"SEM calculation failed: {e}")
+        import traceback
+        traceback.print_exc()
         paths = {key: np.nan for key in ['E->PIL', 'S->PIL', 'G->PIL', 'PIL->BT', 'DT->BT', 'GS->BT', 'BT->WTP']}
     
     return paths
