@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-20T19:40:22.794823",
+  "generated_at": "2026-07-20T19:50:26.796407",
   "total_groups": 51,
   "groups": [
     {
@@ -10,8 +10,8 @@
         "S": 3.687,
         "G": 3.834,
         "PIL": 3.853,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.87,
         "GS": 3.503
       },
@@ -20,19 +20,19 @@
         "S": 0.845,
         "G": 0.83,
         "PIL": 0.848,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.823,
         "GS": 0.843
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -43,8 +43,8 @@
         "S": 3.67,
         "G": 3.805,
         "PIL": 3.876,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.892,
         "GS": 3.55
       },
@@ -53,19 +53,19 @@
         "S": 0.834,
         "G": 0.804,
         "PIL": 0.826,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.814,
         "GS": 0.863
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -76,8 +76,8 @@
         "S": 3.583,
         "G": 3.821,
         "PIL": 4.012,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.917,
         "GS": 3.44
       },
@@ -86,19 +86,19 @@
         "S": 0.885,
         "G": 0.895,
         "PIL": 0.92,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.904,
         "GS": 0.782
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -109,8 +109,8 @@
         "S": 3.903,
         "G": 3.968,
         "PIL": 3.882,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.078,
         "GS": 3.376
       },
@@ -119,19 +119,19 @@
         "S": 0.883,
         "G": 0.866,
         "PIL": 0.886,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.795,
         "GS": 0.878
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -142,8 +142,8 @@
         "S": 3.523,
         "G": 3.776,
         "PIL": 3.684,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.799,
         "GS": 3.299
       },
@@ -152,19 +152,19 @@
         "S": 0.723,
         "G": 0.778,
         "PIL": 0.839,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.745,
         "GS": 0.832
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -175,8 +175,8 @@
         "S": 3.647,
         "G": 3.723,
         "PIL": 3.739,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.868,
         "GS": 3.527
       },
@@ -185,19 +185,19 @@
         "S": 0.879,
         "G": 0.878,
         "PIL": 0.872,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.882,
         "GS": 0.825
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -208,8 +208,8 @@
         "S": 3.772,
         "G": 4.026,
         "PIL": 3.923,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.906,
         "GS": 3.541
       },
@@ -218,19 +218,19 @@
         "S": 0.858,
         "G": 0.824,
         "PIL": 0.789,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.817,
         "GS": 0.815
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -241,8 +241,8 @@
         "S": 3.701,
         "G": 3.803,
         "PIL": 3.976,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.797,
         "GS": 3.555
       },
@@ -251,19 +251,19 @@
         "S": 0.825,
         "G": 0.793,
         "PIL": 0.835,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.828,
         "GS": 0.821
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -274,8 +274,8 @@
         "S": 3.222,
         "G": 3.4,
         "PIL": 3.444,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.467,
         "GS": 3.456
       },
@@ -284,19 +284,19 @@
         "S": 0.828,
         "G": 0.787,
         "PIL": 0.832,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.557,
         "GS": 0.768
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -307,8 +307,8 @@
         "S": 3.806,
         "G": 4.056,
         "PIL": 4.0,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.056,
         "GS": 3.861
       },
@@ -317,19 +317,19 @@
         "S": 0.896,
         "G": 0.431,
         "PIL": 0.861,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.92,
         "GS": 0.92
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -340,8 +340,8 @@
         "S": 3.45,
         "G": 3.706,
         "PIL": 3.722,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.72,
         "GS": 3.365
       },
@@ -350,19 +350,19 @@
         "S": 0.807,
         "G": 0.831,
         "PIL": 0.875,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.767,
         "GS": 0.815
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -373,8 +373,8 @@
         "S": 3.704,
         "G": 3.877,
         "PIL": 3.894,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.901,
         "GS": 3.557
       },
@@ -383,19 +383,19 @@
         "S": 0.841,
         "G": 0.81,
         "PIL": 0.814,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.816,
         "GS": 0.849
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -406,8 +406,8 @@
         "S": 3.675,
         "G": 3.764,
         "PIL": 3.861,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.832,
         "GS": 3.541
       },
@@ -416,19 +416,19 @@
         "S": 0.854,
         "G": 0.836,
         "PIL": 0.856,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.856,
         "GS": 0.821
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -439,8 +439,8 @@
         "S": 3.884,
         "G": 3.956,
         "PIL": 3.847,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.03,
         "GS": 3.42
       },
@@ -449,19 +449,19 @@
         "S": 0.872,
         "G": 0.866,
         "PIL": 0.876,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.816,
         "GS": 0.878
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -472,8 +472,8 @@
         "S": 3.661,
         "G": 3.842,
         "PIL": 3.821,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.87,
         "GS": 3.495
       },
@@ -482,19 +482,19 @@
         "S": 0.866,
         "G": 0.856,
         "PIL": 0.862,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.84,
         "GS": 0.883
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -505,8 +505,8 @@
         "S": 3.754,
         "G": 3.937,
         "PIL": 3.929,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.946,
         "GS": 3.526
       },
@@ -515,19 +515,19 @@
         "S": 0.845,
         "G": 0.831,
         "PIL": 0.844,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.795,
         "GS": 0.809
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -538,8 +538,8 @@
         "S": 3.635,
         "G": 3.804,
         "PIL": 3.91,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.767,
         "GS": 3.36
       },
@@ -548,19 +548,19 @@
         "S": 0.815,
         "G": 0.818,
         "PIL": 0.834,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.864,
         "GS": 0.869
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -571,8 +571,8 @@
         "S": 3.582,
         "G": 3.753,
         "PIL": 3.84,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.737,
         "GS": 3.515
       },
@@ -581,19 +581,19 @@
         "S": 0.816,
         "G": 0.803,
         "PIL": 0.841,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.824,
         "GS": 0.818
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -604,8 +604,8 @@
         "S": 3.734,
         "G": 3.808,
         "PIL": 3.798,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.952,
         "GS": 3.528
       },
@@ -614,19 +614,19 @@
         "S": 0.871,
         "G": 0.806,
         "PIL": 0.838,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.825,
         "GS": 0.883
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -637,8 +637,8 @@
         "S": 3.804,
         "G": 3.706,
         "PIL": 3.745,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.971,
         "GS": 3.52
       },
@@ -647,19 +647,19 @@
         "S": 0.839,
         "G": 0.884,
         "PIL": 0.871,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.756,
         "GS": 0.688
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -670,8 +670,8 @@
         "S": 3.515,
         "G": 3.636,
         "PIL": 3.606,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.394,
         "GS": 3.273
       },
@@ -680,19 +680,19 @@
         "S": 0.733,
         "G": 0.882,
         "PIL": 0.887,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.851,
         "GS": 0.864
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -703,8 +703,8 @@
         "S": 3.559,
         "G": 3.756,
         "PIL": 3.746,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.743,
         "GS": 3.524
       },
@@ -713,19 +713,19 @@
         "S": 0.842,
         "G": 0.836,
         "PIL": 0.857,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.846,
         "GS": 0.843
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -736,8 +736,8 @@
         "S": 3.787,
         "G": 3.896,
         "PIL": 3.937,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.97,
         "GS": 3.488
       },
@@ -746,19 +746,19 @@
         "S": 0.843,
         "G": 0.822,
         "PIL": 0.835,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.79,
         "GS": 0.843
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -769,8 +769,8 @@
         "S": 3.713,
         "G": 3.866,
         "PIL": 3.872,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.895,
         "GS": 3.53
       },
@@ -779,19 +779,19 @@
         "S": 0.831,
         "G": 0.814,
         "PIL": 0.842,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.807,
         "GS": 0.838
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -802,8 +802,8 @@
         "S": 3.602,
         "G": 3.77,
         "PIL": 3.805,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.805,
         "GS": 3.613
       },
@@ -812,19 +812,19 @@
         "S": 0.866,
         "G": 0.825,
         "PIL": 0.836,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.845,
         "GS": 0.832
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -835,8 +835,8 @@
         "S": 3.618,
         "G": 3.715,
         "PIL": 3.653,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.778,
         "GS": 3.069
       },
@@ -845,19 +845,19 @@
         "S": 0.87,
         "G": 0.894,
         "PIL": 0.874,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.922,
         "GS": 0.837
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -868,8 +868,8 @@
         "S": 3.791,
         "G": 3.905,
         "PIL": 4.015,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.995,
         "GS": 3.313
       },
@@ -878,19 +878,19 @@
         "S": 0.859,
         "G": 0.829,
         "PIL": 0.849,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.806,
         "GS": 0.862
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -901,8 +901,8 @@
         "S": 3.602,
         "G": 3.725,
         "PIL": 3.754,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.784,
         "GS": 3.52
       },
@@ -911,19 +911,19 @@
         "S": 0.878,
         "G": 0.891,
         "PIL": 0.884,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.844,
         "GS": 0.865
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -934,8 +934,8 @@
         "S": 3.647,
         "G": 3.836,
         "PIL": 3.841,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.725,
         "GS": 3.585
       },
@@ -944,19 +944,19 @@
         "S": 0.86,
         "G": 0.843,
         "PIL": 0.858,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.854,
         "GS": 0.866
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -967,8 +967,8 @@
         "S": 3.531,
         "G": 3.704,
         "PIL": 3.716,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.688,
         "GS": 3.586
       },
@@ -977,19 +977,19 @@
         "S": 0.837,
         "G": 0.836,
         "PIL": 0.881,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.776,
         "GS": 0.857
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1000,8 +1000,8 @@
         "S": 3.758,
         "G": 3.944,
         "PIL": 3.926,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.891,
         "GS": 3.579
       },
@@ -1010,19 +1010,19 @@
         "S": 0.871,
         "G": 0.864,
         "PIL": 0.851,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.816,
         "GS": 0.87
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1033,8 +1033,8 @@
         "S": 3.725,
         "G": 3.909,
         "PIL": 3.885,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.933,
         "GS": 3.413
       },
@@ -1043,19 +1043,19 @@
         "S": 0.851,
         "G": 0.843,
         "PIL": 0.839,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.857,
         "GS": 0.844
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1066,8 +1066,8 @@
         "S": 3.579,
         "G": 3.72,
         "PIL": 3.829,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.757,
         "GS": 3.614
       },
@@ -1076,19 +1076,19 @@
         "S": 0.849,
         "G": 0.707,
         "PIL": 0.831,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.835,
         "GS": 0.822
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1099,8 +1099,8 @@
         "S": 3.805,
         "G": 3.831,
         "PIL": 3.89,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.918,
         "GS": 3.362
       },
@@ -1109,19 +1109,19 @@
         "S": 0.798,
         "G": 0.834,
         "PIL": 0.812,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.759,
         "GS": 0.779
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1132,8 +1132,8 @@
         "S": 3.693,
         "G": 3.852,
         "PIL": 3.849,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.974,
         "GS": 3.492
       },
@@ -1142,19 +1142,19 @@
         "S": 0.84,
         "G": 0.828,
         "PIL": 0.862,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.834,
         "GS": 0.871
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1165,8 +1165,8 @@
         "S": 3.679,
         "G": 3.852,
         "PIL": 3.877,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.025,
         "GS": 3.802
       },
@@ -1175,19 +1175,19 @@
         "S": 0.903,
         "G": 0.894,
         "PIL": 0.923,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.82,
         "GS": 0.845
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1198,8 +1198,8 @@
         "S": 3.683,
         "G": 3.832,
         "PIL": 3.856,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.868,
         "GS": 3.475
       },
@@ -1208,19 +1208,19 @@
         "S": 0.838,
         "G": 0.825,
         "PIL": 0.847,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.828,
         "GS": 0.84
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1231,8 +1231,8 @@
         "S": 3.749,
         "G": 3.864,
         "PIL": 3.851,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.936,
         "GS": 3.715
       },
@@ -1241,19 +1241,19 @@
         "S": 0.875,
         "G": 0.857,
         "PIL": 0.856,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.781,
         "GS": 0.86
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1264,8 +1264,8 @@
         "S": 3.519,
         "G": 3.704,
         "PIL": 3.796,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.611,
         "GS": 3.222
       },
@@ -1274,19 +1274,19 @@
         "S": 0.909,
         "G": 0.803,
         "PIL": 0.809,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.853,
         "GS": 0.795
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1297,8 +1297,8 @@
         "S": 3.722,
         "G": 3.811,
         "PIL": 3.838,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.942,
         "GS": 3.546
       },
@@ -1307,19 +1307,19 @@
         "S": 0.82,
         "G": 0.758,
         "PIL": 0.817,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.798,
         "GS": 0.908
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1330,8 +1330,8 @@
         "S": 3.713,
         "G": 3.832,
         "PIL": 3.916,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.984,
         "GS": 3.583
       },
@@ -1340,19 +1340,19 @@
         "S": 0.82,
         "G": 0.81,
         "PIL": 0.818,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.745,
         "GS": 0.819
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1363,8 +1363,8 @@
         "S": 3.624,
         "G": 3.828,
         "PIL": 3.828,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.742,
         "GS": 3.602
       },
@@ -1373,19 +1373,19 @@
         "S": 0.833,
         "G": 0.761,
         "PIL": 0.709,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.817,
         "GS": 0.86
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1396,8 +1396,8 @@
         "S": 3.709,
         "G": 3.821,
         "PIL": 4.009,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.974,
         "GS": 3.718
       },
@@ -1406,19 +1406,19 @@
         "S": 0.779,
         "G": 0.754,
         "PIL": 0.838,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.759,
         "GS": 0.905
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1429,8 +1429,8 @@
         "S": 3.854,
         "G": 3.812,
         "PIL": 4.042,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.25,
         "GS": 3.146
       },
@@ -1439,19 +1439,19 @@
         "S": 0.651,
         "G": 0.919,
         "PIL": 0.943,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.74,
         "GS": 0.885
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1462,8 +1462,8 @@
         "S": 3.676,
         "G": 3.765,
         "PIL": 3.882,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.99,
         "GS": 3.275
       },
@@ -1472,19 +1472,19 @@
         "S": 0.803,
         "G": 0.792,
         "PIL": 0.661,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.706,
         "GS": 0.821
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1495,8 +1495,8 @@
         "S": 3.597,
         "G": 3.806,
         "PIL": 3.778,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.771,
         "GS": 3.576
       },
@@ -1505,19 +1505,19 @@
         "S": 0.845,
         "G": 0.806,
         "PIL": 0.884,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.739,
         "GS": 0.853
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1528,8 +1528,8 @@
         "S": 3.667,
         "G": 3.667,
         "PIL": 3.938,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.792,
         "GS": 3.604
       },
@@ -1538,19 +1538,19 @@
         "S": 0.871,
         "G": 0.834,
         "PIL": 0.781,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.875,
         "GS": 0.895
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1561,8 +1561,8 @@
         "S": 3.667,
         "G": 3.817,
         "PIL": 3.822,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.817,
         "GS": 3.534
       },
@@ -1571,19 +1571,19 @@
         "S": 0.89,
         "G": 0.82,
         "PIL": 0.798,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.877,
         "GS": 0.846
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1594,8 +1594,8 @@
         "S": 3.769,
         "G": 3.974,
         "PIL": 4.0,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 4.205,
         "GS": 3.949
       },
@@ -1604,19 +1604,19 @@
         "S": 0.786,
         "G": 0.829,
         "PIL": 0.913,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.887,
         "GS": 0.801
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1627,8 +1627,8 @@
         "S": 3.677,
         "G": 3.808,
         "PIL": 3.881,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.906,
         "GS": 3.546
       },
@@ -1637,19 +1637,19 @@
         "S": 0.832,
         "G": 0.804,
         "PIL": 0.827,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.807,
         "GS": 0.864
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     },
     {
@@ -1660,8 +1660,8 @@
         "S": 3.659,
         "G": 3.778,
         "PIL": 3.914,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 3.898,
         "GS": 3.472
       },
@@ -1670,19 +1670,19 @@
         "S": 0.812,
         "G": 0.777,
         "PIL": 0.821,
-        "BT": NaN,
-        "WTP": NaN,
+        "BT": null,
+        "WTP": null,
         "DT": 0.811,
         "GS": 0.861
       },
       "paths": {
-        "E->PIL": NaN,
-        "S->PIL": NaN,
-        "G->PIL": NaN,
-        "PIL->BT": NaN,
-        "DT->BT": NaN,
-        "GS->BT": NaN,
-        "BT->WTP": NaN
+        "E->PIL": null,
+        "S->PIL": null,
+        "G->PIL": null,
+        "PIL->BT": null,
+        "DT->BT": null,
+        "GS->BT": null,
+        "BT->WTP": null
       }
     }
   ]

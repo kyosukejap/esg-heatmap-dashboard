@@ -481,6 +481,18 @@ def main():
         'groups': results
     }
     
+    # Convert NaN to None (null in JSON) for valid JSON
+    def clean_nan(obj):
+        if isinstance(obj, float):
+            return None if pd.isna(obj) else obj
+        elif isinstance(obj, dict):
+            return {k: clean_nan(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [clean_nan(item) for item in obj]
+        return obj
+    
+    output = clean_nan(output)
+    
     with open('analysis_results.json', 'w') as f:
         json.dump(output, f, indent=2)
     
